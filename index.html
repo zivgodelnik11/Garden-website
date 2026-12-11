@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ziv's Garden</title>
+<title>Ziv &amp; Nahshol's Garden</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Noto+Serif+Display:ital,wght@1,400;1,500&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@ main,nav.top,.ledger,footer{position:relative;z-index:1}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;height:clamp(600px,86vh,780px);overflow:hidden;color:var(--cream);
-  background:#8a6aa8 url("img/3187cfa88b.webp") center bottom/cover no-repeat}
+  background:#8a6aa8 url("img/33dc2cf7c1.webp") center bottom/cover no-repeat}
 .hero::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.18;mix-blend-mode:overlay;pointer-events:none}
 #garden{position:absolute;inset:0;width:100%;height:100%;display:block}
 .clouds{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
@@ -56,7 +56,7 @@ main,nav.top,.ledger,footer{position:relative;z-index:1}
 @keyframes drift1{from{transform:translateX(-30px)}to{transform:translateX(60px)}}
 @keyframes drift2{from{transform:scaleX(-1) translateX(-40px)}to{transform:scaleX(-1) translateX(50px)}}
 @keyframes drift3{from{transform:translateX(30px)}to{transform:translateX(-50px)}}
-.title-img img{display:block;margin:6px auto 0;width:min(720px,84vw);height:auto;}
+.title-img img{display:block;margin:6px auto 0;width:min(940px,90vw);height:auto;}.title-img .logo-narrow{display:none;width:min(560px,84vw)}@media (max-width:760px){.title-img .logo-wide{display:none}.title-img .logo-narrow{display:block}}
 .hero-text{position:relative;z-index:2;padding-top:clamp(40px,8vh,80px);text-align:center}
 .eyebrow{display:inline-block;font-family:"IM Fell English SC","IM Fell English",Georgia,serif;font-size:clamp(15px,1.5vw,18px);letter-spacing:.06em;color:#2b4a26;text-shadow:0 0 8px rgba(255,240,210,.9)}
 .eyebrow span{font-size:.75em;margin:0 .4em;color:#6b3a6f}
@@ -88,7 +88,7 @@ section{padding:72px 0 16px}
 .sec-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin-bottom:30px}
 .sec-head h2{font-size:clamp(34px,4.6vw,52px);color:var(--plum);font-weight:400}
 .sec-head h2 small{display:block;font-family:var(--display);font-size:15px;color:var(--sky);font-weight:500;letter-spacing:.3em;margin-bottom:6px}
-.sec-head h2::after{content:"";display:block;width:min(340px,80vw);aspect-ratio:640/80;margin:0 auto 0;background:url("img/613a2ce9ad.webp") center/contain no-repeat}
+.sec-head h2::after{content:"";display:block;width:min(340px,80vw);aspect-ratio:640/80;margin:0 auto 0;background:url("img/8c407457ff.webp") center/contain no-repeat}
 .sec-head p{margin:0;color:var(--muted);max-width:56ch;font-size:17px}
 
 /* ---------- Photo placeholders ---------- */
@@ -127,7 +127,7 @@ section{padding:72px 0 16px}
 .card .art{aspect-ratio:4/3;display:grid;place-items:center;position:relative;border:1px solid var(--line);
   background:var(--grain),radial-gradient(ellipse at 50% 45%,#fffbe6 0%,#f6f7df 28%,#e4efd3 60%,#cfe1bd 100%)}
 .card .art{overflow:hidden}
-.mound{position:absolute;z-index:0;left:50%;bottom:5%;width:54%;aspect-ratio:520/113;transform:translateX(-50%);background:url("img/5f5cab29c0.webp") center bottom/contain no-repeat;pointer-events:none}
+.mound{position:absolute;z-index:0;left:50%;bottom:5%;width:54%;aspect-ratio:520/113;transform:translateX(-50%);background:url("img/ed889c7de1.webp") center bottom/contain no-repeat;pointer-events:none}
 .card .art .pimg{position:absolute;z-index:1;left:0;right:0;margin:0 auto;top:5%;bottom:11%;-webkit-mask-image:linear-gradient(to bottom,#000 96%,rgba(0,0,0,.6) 98.5%,transparent 100%);mask-image:linear-gradient(to bottom,#000 96%,rgba(0,0,0,.6) 98.5%,transparent 100%);height:auto;max-height:83%;width:90%;object-fit:contain;object-position:center bottom}
 .card .art .pimg.drop{transform:translateY(9%)}
 .card .art .pimg.wide{top:24%;bottom:auto;height:auto;max-height:none;width:88%;-webkit-mask-image:none;mask-image:none}
@@ -304,10 +304,10 @@ dialog::backdrop{background:rgba(31,20,40,.6)}
 <canvas id="bees" aria-hidden="true"></canvas>
 <header class="hero">
   <canvas id="garden" aria-hidden="true"></canvas>
-  <div class="clouds" aria-hidden="true"><img class="cloud c1" alt="" src="img/c8c3d43b19.webp"><img class="cloud c2" alt="" src="img/c8c3d43b19.webp"><img class="cloud c3" alt="" src="img/c8c3d43b19.webp"></div>
+  <div class="clouds" aria-hidden="true"><img class="cloud c1" alt="" src="img/419199c524.webp"><img class="cloud c2" alt="" src="img/419199c524.webp"><img class="cloud c3" alt="" src="img/419199c524.webp"></div>
   <div class="wrap hero-text">
     <div class="eyebrow" dir="ltr">Garden Journal <span aria-hidden="true">✿</span> Carmel Coast</div>
-    <h1 class="title-img"><img src="img/01a6437335.webp" alt="Ziv's Garden"></h1>
+    <h1 class="title-img"><img class="logo-wide" src="img/1ac9358f8f.webp" alt="Ziv &amp; Nahshol's Garden"><img class="logo-narrow" src="img/558a076705.webp" alt="Ziv &amp; Nahshol's Garden"></h1>
       </div>
   <button class="regrow" id="regrow" type="button">לגדל מחדש</button>
 </header>
@@ -330,7 +330,7 @@ dialog::backdrop{background:rgba(31,20,40,.6)}
       <h2><small>פרק א'</small>על הגינה</h2>
       <p>גינת קוטג' עם פרחים גבוהים ודרמטיים, הרבה בצלים, וגוונים של סגול וורוד.</p>
     </div>
-    <div class="about-wrap"><div class="about" id="about"></div><figure class="about-photo"><img src="img/a15900876f.webp" alt="הגינה מיד אחרי הקיץ: גדר קנים עם לפופית, סולם עץ ומשטח בטון באמצע"></figure></div>
+    <div class="about-wrap"><div class="about" id="about"></div><figure class="about-photo"><img src="img/9bf32b1668.webp" alt="הגינה מיד אחרי הקיץ: גדר קנים עם לפופית, סולם עץ ומשטח בטון באמצע"></figure></div>
     <div class="wild-box"><b>צמחי בר שקיבלו אישור להישאר:</b> <span id="wild"></span></div>
   </section>
 
@@ -397,19 +397,19 @@ dialog::backdrop{background:rgba(31,20,40,.6)}
 
 </main>
 
-<footer><div class="wrap"><span class="sig">Ziv's Garden</span>גינת קוטג' על חוף הכרמל · האתר גדל יחד עם הגינה</div></footer>
+<footer><div class="wrap"><span class="sig">Ziv &amp; Nahshol's Garden</span>גינת קוטג' על חוף הכרמל · האתר גדל יחד עם הגינה</div></footer>
 
 <dialog id="plantDlg" aria-labelledby="pTitle"><div style="position:relative"><button class="x" data-close aria-label="סגירה">×</button><div class="m-grid"><div class="m-art" id="pArt"></div><div class="m-body" id="pBody"></div></div></div></dialog>
 <dialog id="lbDlg" class="lb" aria-label="תצוגת תמונה"><div style="position:relative"><button class="x" data-close aria-label="סגירה">×</button><div id="lbImg"></div><div class="lb-cap"><span id="lbCap"></span><div class="lb-nav"><button id="lbPrev">→ הקודמת</button><button id="lbNext">הבאה ←</button></div></div></div></dialog>
 
 <script id="garden-images">
-window.GARDEN_IMAGES={"daffodil": [{"src": "img/6e065525e3.webp", "ax": 0.442, "file": "img/daffodil-1.webp"}], "butterfly": {"left": "img/0800c676cc.webp", "right": "img/47a09d4653.webp", "body": "img/dfa38db0b5.webp", "cx": 180, "w": 360, "h": 252, "bw": 12}, "bee": {"body": "img/6de158341f.webp", "wing": "img/eaf17bb017.webp", "bw": 300, "bh": 171, "ww": 260, "wh": 92, "ax": 0.535, "ay": 0.13, "wbx": 0.02, "wby": 0.63}, "hyacinth": [{"src": "img/26ed9fd414.webp", "ax": 0.456, "file": "img/hyacinth-1.webp"}, {"src": "img/501aa00d75.webp", "ax": 0.456, "file": "img/hyacinth-1-alt.webp"}], "tulip": [{"src": "img/9fc91cad5b.webp", "ax": 0.452, "file": "img/tulip-purple.webp"}, {"src": "img/c3cfa23dc2.webp", "ax": 0.457, "file": "img/tulip-pink.webp"}], "lupine": [{"src": "img/682ceb4391.webp", "ax": 0.44, "file": "img/lupine-1.webp"}, {"src": "img/b77173e971.webp", "ax": 0.44, "file": "img/lupine-1-alt.webp"}, {"src": "img/682ceb4391.webp", "ax": 0.44, "file": "img/lupine-2.webp"}, {"src": "img/40b246df4a.webp", "ax": 0.44, "file": "img/lupine-2-alt.webp"}], "foxglove": [{"src": "img/7f53a19d77.webp", "ax": 0.527, "file": "img/foxglove-1.webp"}, {"src": "img/b567f59473.webp", "ax": 0.527, "file": "img/foxglove-1-alt.webp"}], "grass": {"src": "img/1fe62b3be4.webp", "w": 1400, "h": 351}, "extra": {"wisteria": "img/a7ba5550f5.webp", "amaryllis": "img/a030993ce4.webp", "scilla": "img/261e5e2897.webp", "anemone": "img/86d603df9f.webp", "dutch-iris": "img/a6172aae75.webp", "chinese-narcissus": "img/4bd1c96587.webp", "ixia": "img/ef1b37aecd.webp", "yellow-daffodil": "img/6e82a45c34.webp", "sweet-pea": "img/cc8fdc3e24.webp", "muscari": "img/b2dc68aa74.webp", "artichoke": "img/3d6897d4d6.webp", "nigella": "img/563b405b72.webp", "statice": "img/94523f8052.webp", "larkspur": "img/d767b62a86.webp", "stock": "img/da8d314fab.webp", "morning-glory": "img/29adf3e305.webp", "thunbergia": "img/fca403f5b0.webp", "passionflower": "img/62c17bdded.webp", "angelonia": "img/baa423bdd1.webp", "echium": "img/7512b239f6.webp", "tomato": "img/7925e44fef.webp", "agapanthus-like": "img/5c3d1682f1.webp", "chamomile": "img/ea96d92137.webp", "iceland-poppy": "img/81a40f1908.webp", "poppy": "img/806a283cb7.webp", "arisarum": "img/e32c6dbce3.webp", "fumaria": "img/bae11d445b.webp", "oxalis": "img/f0ac4eaaa2.webp", "cyperus": "img/423b71d4bb.webp", "monstera": "img/92b280c2fc.webp", "chili": "img/d84b3725e3.webp", "tradescantia": "img/220b9bf877.webp", "pentas": "img/5eaadb966d.webp", "delonix": "img/665d5d6f02.webp", "pothos": "img/18087e8516.webp", "nasturtium": "img/5f82bc5a08.webp", "zinnia": "img/99d580dbc1.webp", "morning-glory-blue": "img/b48e085e34.webp"}, "anemone": [{"src": "img/b24cc0ddd0.webp", "ax": 0.516, "file": "img/anemone-1.webp"}], "ixia": [{"src": "img/559bf22162.webp", "ax": 0.374, "file": "img/ixia-1.webp"}], "amaryllis": [{"src": "img/ce4af8edfb.webp", "ax": 0.436, "file": "img/amaryllis-1.webp"}], "delphinium": [{"src": "img/3f8da5a85b.webp", "ax": 0.53, "file": "img/delphinium-1.webp"}], "icepoppy": [{"src": "img/328d81c528.webp", "ax": 0.465, "file": "img/icepoppy-1.webp"}], "iris": [{"src": "img/520607f9eb.webp", "ax": 0.478, "file": "img/iris-1.webp"}], "muscari": [{"src": "img/a0fc314d9f.webp", "ax": 0.447, "file": "img/muscari-1.webp"}], "nigella": [{"src": "img/efa89682ba.webp", "ax": 0.446, "file": "img/nigella-1.webp"}], "tree": {"src": "img/18f23c9a68.webp", "w": 700, "h": 525}, "heron": {"src": "img/24a811dba1.webp", "w": 260, "h": 173}};
+window.GARDEN_IMAGES={"daffodil": [{"src": "img/87f1508ddd.webp", "ax": 0.442, "file": "img/daffodil-1.webp"}], "butterfly": {"left": "img/c5deef6aac.webp", "right": "img/3e03351762.webp", "body": "img/ea9cc8487e.webp", "cx": 180, "w": 360, "h": 252, "bw": 12}, "bee": {"body": "img/fe5f40e609.webp", "wing": "img/6a539a8f17.webp", "bw": 300, "bh": 171, "ww": 260, "wh": 92, "ax": 0.535, "ay": 0.13, "wbx": 0.02, "wby": 0.63}, "hyacinth": [{"src": "img/1dd937be6c.webp", "ax": 0.456, "file": "img/hyacinth-1.webp"}, {"src": "img/12a869f32c.webp", "ax": 0.456, "file": "img/hyacinth-1-alt.webp"}], "tulip": [{"src": "img/b873b6e7a1.webp", "ax": 0.452, "file": "img/tulip-purple.webp"}, {"src": "img/2eaaa1cfa1.webp", "ax": 0.457, "file": "img/tulip-pink.webp"}], "lupine": [{"src": "img/eaba1f9358.webp", "ax": 0.44, "file": "img/lupine-1.webp"}, {"src": "img/af85f59571.webp", "ax": 0.44, "file": "img/lupine-1-alt.webp"}, {"src": "img/eaba1f9358.webp", "ax": 0.44, "file": "img/lupine-2.webp"}, {"src": "img/afdbe9e49b.webp", "ax": 0.44, "file": "img/lupine-2-alt.webp"}], "foxglove": [{"src": "img/936dd5ed81.webp", "ax": 0.527, "file": "img/foxglove-1.webp"}, {"src": "img/2e7ba2f4b3.webp", "ax": 0.527, "file": "img/foxglove-1-alt.webp"}], "grass": {"src": "img/e968405f98.webp", "w": 1400, "h": 351}, "extra": {"wisteria": "img/b4f0a230a8.webp", "amaryllis": "img/7880605f47.webp", "scilla": "img/7a906c5126.webp", "anemone": "img/5f26f7f0d8.webp", "dutch-iris": "img/3c750c2cee.webp", "chinese-narcissus": "img/29209b2477.webp", "ixia": "img/77f82f4210.webp", "yellow-daffodil": "img/af4ecea6e0.webp", "sweet-pea": "img/a9f9bdfe4a.webp", "muscari": "img/9cbefd2629.webp", "artichoke": "img/fcd931419d.webp", "nigella": "img/9dcea8658b.webp", "statice": "img/078d76bf75.webp", "larkspur": "img/559b54df8d.webp", "stock": "img/dcd2452ca5.webp", "morning-glory": "img/be426a72af.webp", "thunbergia": "img/4c0345c8db.webp", "passionflower": "img/e4c79ce804.webp", "angelonia": "img/a49570df7d.webp", "echium": "img/ae889aad25.webp", "tomato": "img/a00c29af38.webp", "agapanthus-like": "img/85cda7470b.webp", "chamomile": "img/1bac983bc9.webp", "iceland-poppy": "img/d297e7f3cc.webp", "poppy": "img/b0ba247bf3.webp", "arisarum": "img/85c672c029.webp", "fumaria": "img/f4f0cdb3bc.webp", "oxalis": "img/398d092bee.webp", "cyperus": "img/5ab9f44959.webp", "monstera": "img/1f32cee64d.webp", "chili": "img/da905ff4dc.webp", "tradescantia": "img/1d571ef93c.webp", "pentas": "img/4f0384a738.webp", "delonix": "img/b05df30296.webp", "pothos": "img/b17ae3921d.webp", "nasturtium": "img/e6825a903c.webp", "zinnia": "img/61ea4e8945.webp", "morning-glory-blue": "img/8f4074583f.webp"}, "anemone": [{"src": "img/19b3e01016.webp", "ax": 0.516, "file": "img/anemone-1.webp"}], "ixia": [{"src": "img/b8381b6909.webp", "ax": 0.374, "file": "img/ixia-1.webp"}], "amaryllis": [{"src": "img/49107ccf3a.webp", "ax": 0.436, "file": "img/amaryllis-1.webp"}], "delphinium": [{"src": "img/48e16e3e4b.webp", "ax": 0.53, "file": "img/delphinium-1.webp"}], "icepoppy": [{"src": "img/9ba3ec5402.webp", "ax": 0.465, "file": "img/icepoppy-1.webp"}], "iris": [{"src": "img/6a1bbf8e28.webp", "ax": 0.478, "file": "img/iris-1.webp"}], "muscari": [{"src": "img/bb267a5166.webp", "ax": 0.447, "file": "img/muscari-1.webp"}], "nigella": [{"src": "img/5427e3c938.webp", "ax": 0.446, "file": "img/nigella-1.webp"}], "tree": {"src": "img/260515fca9.webp", "w": 700, "h": 525}, "heron": {"src": "img/ff4f012569.webp", "w": 260, "h": 173}};
 </script>
 <script>
 /* ======== נתוני הגינה — כאן מעדכנים ======== */
 const MONTHS=["ינו׳","פבר׳","מרץ","אפר׳","מאי","יוני","יולי","אוג׳","ספט׳","אוק׳","נוב׳","דצמ׳"];
 const MONTHS_FULL=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
-const CATS={tree:"עצים",wild:"צמחי בר",bulb:"בצלים ופקעות",seed:"נזרעו מזרע",climber:"מטפסים",perennial:"רב-שנתיים",foliage:"עלווה",herb:"תבלינים",veg:"ירקות"};
+const CATS={flower:"פרחים",tree:"עצים",wild:"צמחי בר",bulb:"בצלים ופקעות",seed:"נזרעו מזרע",climber:"מטפסים",perennial:"רב-שנתיים",foliage:"עלווה",herb:"תבלינים",veg:"ירקות"};
 const STATUS={ground:"באדמה",fridge:"במקרר",sown:"נזרע",est:"ותיק בגינה",planned:"מתוכנן"};
 const COLORS={purple:"#8e5bb5",pink:"#e48ab0",blue:"#6d8fd6",white:"#f3efe6",yellow:"#f2c94c",orange:"#ec8a3c",red:"#d4553f",green:"#6b8566"};
 
@@ -668,7 +668,7 @@ const PLANT_IMG={
   "wisteria":GI.extra&&GI.extra.wisteria
 };
 function art(p){
-  if(PLANT_IMG[p.id])return `<img loading="lazy" class="pimg${p.id==="wisteria"?" wide":""}${p.id==="tradescantia"||p.id==="pothos"?" drop":""}" src="${PLANT_IMG[p.id]}" alt="איור של ${p.he}">${p.id==="wisteria"?"":'<span class="mound" aria-hidden="true"></span>'}`;
+  if(PLANT_IMG[p.id])return `<img class="pimg${p.id==="wisteria"?" wide":""}${p.id==="tradescantia"||p.id==="pothos"?" drop":""}" src="${PLANT_IMG[p.id]}" alt="איור של ${p.he}">${p.id==="wisteria"?"":'<span class="mound" aria-hidden="true"></span>'}`;
   const c=p.c;let g="";
   switch(p.art){
     case "trumpet":
@@ -751,13 +751,17 @@ const bloomingNow=PLANTS.filter(p=>p.bloom.includes(NOW));
 const num=x=>typeof x==="number"?x:(parseInt(x)||0);
 const inGround=PLANTS.filter(p=>p.cat==="bulb"&&p.status==="ground").reduce((a,p)=>a+num(p.count),0);
 const inFridge=PLANTS.filter(p=>p.status==="fridge").reduce((a,p)=>a+num(p.count),0);
-document.getElementById("stats").innerHTML=[
+const STATS_DEF=[
   [PLANTS.length,"צמחים בקטלוג"],
   [inGround+"+","בצלים ופקעות באדמה"],
   [inFridge,"בצלים מחכים במקרר"],
   ["16/45","תורמוסים נבטו"],
   [bloomingNow.length,`פורחים ב${MONTHS_FULL[NOW-1]}`]
-].map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
+];
+function renderStats(over){const a=STATS_DEF.map((d,k)=>{const o=(over||[])[k]||{};return[(o.n!==undefined&&String(o.n).trim()!=="")?o.n:d[0],(o.t&&String(o.t).trim())?o.t:d[1]]});
+  document.getElementById("stats").innerHTML=a.map(([n,t])=>`<div class="stat"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("")}
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+renderStats();
 
 /* ======== על הגינה ======== */
 document.getElementById("about").innerHTML=ABOUT.map(([k,v])=>`<div class="ab"><small>${k}</small><span>${v}</span></div>`).join("");
@@ -766,7 +770,7 @@ document.getElementById("wild").innerHTML=WILD.map(w=>`<span class="tag">${w}</s
 /* ======== קטלוג ======== */
 let fCat="all",fColor=null,fQ="",fMonth=null,fStatus="all";
 const catsEl=document.getElementById("cats");
-catsEl.innerHTML=[["all","הכל"],...Object.entries(CATS)].map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
+catsEl.innerHTML=[["all","הכל"],...Object.entries(CATS).filter(([k])=>PLANTS.some(p=>p.cat===k))].map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
 catsEl.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;fCat=b.dataset.cat;catsEl.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGrid()});
 const stEl=document.getElementById("statuses");
 stEl.innerHTML=[["all","כל המצבים"],["now","פורח עכשיו"],...Object.entries(STATUS)].map(([k,v])=>`<button class="chip st-${k}" data-st="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
@@ -832,14 +836,16 @@ document.getElementById("tl").innerHTML=TIMELINE.map(g=>`<h3 class="tl-m${g.soon
 
 /* ======== גלריה ======== */
 const H=[220,300,180,260,340,200,280,240,190];
-const GALLERY_PHOTOS=[{"c": "פינת העציצים ליד העמוד הכחול", "src": "img/7534d5bef0.webp", "cat": "garden"}, {"c": "גדר הקנים בחורף, והלופיות מתחתיה", "src": "img/a53eee867b.webp", "cat": "garden"}, {"c": "פטריות שצצו אחרי הגשם", "src": "img/8d87e435d2.webp", "cat": "garden"}, {"c": "יום עבודה באביב, והחמנייה הראשונה", "src": "img/95b8a4963f.webp", "cat": "garden"}, {"c": "לוף מנומר בין החמציצים", "src": "img/d506453f06.webp", "cat": "garden"}, {"c": "ערוגת אביב: פעמוניות, נוריות, כובע הנזיר ופרג", "src": "img/7d5235a066.webp", "cat": "garden"}, {"c": "נוריות צהובות כפולות", "src": "img/8d52588aff.webp", "cat": "garden"}, {"c": "פרזיה מנומרת", "src": "img/bbcf7fbb18.webp", "cat": "garden"}, {"c": "פרגים וחמציצים בפינת הגינה", "src": "img/02a66dfbba.webp", "cat": "garden"}, {"c": "ויסטריה אמריקאית פורחת בכד", "src": "img/5b0813c621.webp", "cat": "garden"}, {"c": "שתילה בצל המונסטרה", "src": "img/e1af293940.webp", "cat": "garden"}, {"c": "אשכול של ויסטריה אמריקאית", "src": "img/059643e7af.webp", "cat": "garden"}, {"c": "גדר הקנים בקיץ, מכוסה מטפסים", "src": "img/b3732adca2.webp", "cat": "garden"}, {"c": "ציניות ליד הגדר", "src": "img/adc4f610b9.webp", "cat": "garden"}, {"c": "עגבניות שרי מבשילות", "src": "img/3724d0f516.webp", "cat": "garden"}, {"c": "שולחן השתילה: יסמין ואצבעונית", "src": "img/b495d54999.webp", "cat": "garden"}, {"c": "נביטת התורמוס", "src": "img/180d6069f2.webp", "cat": "growth"}, {"c": "אמריליס שגדל", "src": "img/db8149d764.webp", "cat": "growth"}, {"c": "עמוד פריחה ראשון של נרקיס מתחיל להיווצר", "src": "img/ec34e01038.webp", "cat": "growth"}, {"c": "נרקיסים סיניים גדלים ליד גדר הקנים", "src": "img/2fa052fe29.webp", "cat": "growth"}, {"c": "בן-חצב שמתחיל לגדול", "src": "img/d9dff0735b.webp", "cat": "growth"}, {"c": "כלנית שמתחילה לגדול", "src": "img/59141841d6.webp", "cat": "growth"}];
+const GALLERY_PHOTOS=[{"c": "פינת העציצים ליד העמוד הכחול", "src": "img/a19ccdfefc.webp", "cat": "garden"}, {"c": "גדר הקנים בחורף, והלופיות מתחתיה", "src": "img/b7524cbf1b.webp", "cat": "garden"}, {"c": "פטריות שצצו אחרי הגשם", "src": "img/06aaf3f902.webp", "cat": "garden"}, {"c": "יום עבודה באביב, והחמנייה הראשונה", "src": "img/0dd168fda9.webp", "cat": "garden"}, {"c": "לוף מנומר בין החמציצים", "src": "img/ecb6b27be2.webp", "cat": "garden"}, {"c": "ערוגת אביב: פעמוניות, נוריות, כובע הנזיר ופרג", "src": "img/23be72dbcb.webp", "cat": "garden"}, {"c": "נוריות צהובות כפולות", "src": "img/c02157a798.webp", "cat": "garden"}, {"c": "פרזיה מנומרת", "src": "img/d105465a91.webp", "cat": "garden"}, {"c": "פרגים וחמציצים בפינת הגינה", "src": "img/b9c5029764.webp", "cat": "garden"}, {"c": "ויסטריה אמריקאית פורחת בכד", "src": "img/9bc65d7d1a.webp", "cat": "garden"}, {"c": "שתילה בצל המונסטרה", "src": "img/6d6d221d99.webp", "cat": "garden"}, {"c": "אשכול של ויסטריה אמריקאית", "src": "img/b8f5c4c9cb.webp", "cat": "garden"}, {"c": "גדר הקנים בקיץ, מכוסה מטפסים", "src": "img/3b6f7b3ef9.webp", "cat": "garden"}, {"c": "ציניות ליד הגדר", "src": "img/e16edbfd12.webp", "cat": "garden"}, {"c": "עגבניות שרי מבשילות", "src": "img/0fea3ea125.webp", "cat": "garden"}, {"c": "שולחן השתילה: יסמין ואצבעונית", "src": "img/cca8f04924.webp", "cat": "garden"}, {"c": "נביטת התורמוס", "src": "img/8b36ad1ba2.webp", "cat": "growth"}, {"c": "אמריליס שגדל", "src": "img/902d3ed0d8.webp", "cat": "growth"}, {"c": "עמוד פריחה ראשון של נרקיס מתחיל להיווצר", "src": "img/db6cc3fd04.webp", "cat": "growth"}, {"c": "נרקיסים סיניים גדלים ליד גדר הקנים", "src": "img/3198d0713d.webp", "cat": "growth"}, {"c": "בן-חצב שמתחיל לגדול", "src": "img/a4bcba5d03.webp", "cat": "growth"}, {"c": "כלנית שמתחילה לגדול", "src": "img/5d9aa64e33.webp", "cat": "growth"}];
 const GAL_CATS=[["growth","דיווחי גדילה ופריחה"],["garden","רגעים מהגינה"]];
-const GALLERY=[...GALLERY_PHOTOS.filter(p=>p.cat==="growth"),...GALLERY_PHOTOS.filter(p=>p.cat!=="growth"),...GALLERY_PLACEHOLDERS.map(c=>({c,cat:"garden"}))];
-const gview=(g,h)=>g.src?`<img loading="lazy" class="g-photo" src="${g.src}" alt="${g.c}">`:`<div style="height:${h}px">${ph(g.c)}</div>`;
+let GALLERY=[];
+function renderGallery(){GALLERY=[...GALLERY_PHOTOS.filter(p=>p.cat==="growth"),...GALLERY_PHOTOS.filter(p=>p.cat!=="growth"),...GALLERY_PLACEHOLDERS.map(c=>({c,cat:"garden"}))];
+const gview=(g,h)=>g.src?`<img class="g-photo" loading="lazy" src="${g.src}" alt="${g.c}">`:`<div style="height:${h}px">${ph(g.c)}</div>`;
 document.getElementById("gal").innerHTML=GAL_CATS.map(([k,t])=>{const items=GALLERY.map((g,i)=>[g,i]).filter(([g])=>(g.cat||"garden")===k);if(!items.length)return"";
   if(k==="growth"){const one=items.map(([g,i])=>`<button class="t-item" data-i="${i}"><img loading="lazy" src="${g.src}" alt="${g.c}"><span>${g.c}</span></button>`).join("");
     return `<h3 class="gal-cat">${t}</h3><div class="ticker" dir="ltr"><div class="ticker-track" style="--n:${items.length}">${one}${one}</div></div>`}
-  return `<h3 class="gal-cat">${t}</h3><div class="gallery">${items.map(([g,i])=>`<button class="g-item" data-i="${i}">${gview(g,H[i%H.length])}<figcaption>${g.c}</figcaption></button>`).join("")}</div>`}).join("");
+  return `<h3 class="gal-cat">${t}</h3><div class="gallery">${items.map(([g,i])=>`<button class="g-item" data-i="${i}">${gview(g,H[i%H.length])}<figcaption>${g.c}</figcaption></button>`).join("")}</div>`}).join("");}
+renderGallery();
 const lb=document.getElementById("lbDlg");let li=0;
 function showLb(i){li=(i+GALLERY.length)%GALLERY.length;const g=GALLERY[li];document.getElementById("lbImg").innerHTML=g.src?`<img class="lb-photo" src="${g.src}" alt="${g.c}">`:ph(g.c);document.getElementById("lbCap").textContent=`${g.c} · ${li+1}/${GALLERY.length}`}
 document.getElementById("gal").addEventListener("click",e=>{const b=e.target.closest(".g-item,.t-item");if(b){showLb(+b.dataset.i);lb.showModal()}});
@@ -850,6 +856,14 @@ lb.addEventListener("keydown",e=>{if(e.key==="ArrowRight")showLb(li-1);if(e.key=
 if(document.getElementById("wish"))document.getElementById("wish").innerHTML=WISHLIST.map((w,i)=>`<div class="packet" style="--pk:${["#7a9ec6","#8657a3","#56296a","#5a7fa8"][i%4]}"><div class="kind">זרעים · חלום</div><h3>${w.he}</h3><div class="latin">${w.lat}</div><p>${w.text}</p></div>`).join("");
 
 renderGrid();renderCal();
+
+/* ======== עדכונים מממשק הניהול (updates.json) ======== */
+fetch("updates.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(u=>{if(!u)return;
+  if(Array.isArray(u.stats))renderStats(u.stats);
+  if(Array.isArray(u.photos)&&u.photos.length){
+    const add=u.photos.filter(p=>p&&p.src).slice().sort((x,y)=>String(y.date||"").localeCompare(String(x.date||""))).map(p=>({c:esc(p.c||""),src:p.src,cat:p.cat==="garden"?"garden":"growth"}));
+    GALLERY_PHOTOS.unshift(...add);renderGallery()}
+}).catch(()=>{});
 
 /* ======== הגינה צומחת + דבורים ======== */
 (function(){
@@ -1070,16 +1084,14 @@ function fadedImg(im){
 }
 function drawImagePlant(g,p,el,gr,sw){
   const im=p.img;if(!im.complete||!im.naturalWidth)return;
-  const H0=p.h*(IMG_H[p.type]||1.2),W0=H0*im.naturalWidth/im.naturalHeight;
-  if(!p._bmp){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(W0*DPR));c.height=Math.max(1,Math.round(H0*DPR));c.getContext("2d").drawImage(fadedImg(im),0,0,c.width,c.height);p._bmp=c}
-  const k=(.55+.45*gr),h=H0*k,w=W0*k;
+  const h=p.h*(IMG_H[p.type]||1.2)*(.55+.45*gr),w=h*im.naturalWidth/im.naturalHeight,ax=p.flip>0?im.ax:1-im.ax;
   g.save();g.translate(p.x,p.base+2);g.transform(1,0,-(sw+p.lean)*.9,1,0,0);
-  if(gr<1){g.beginPath();g.rect(-w,-h*gr-2,w*2,h*gr+4);g.clip()}
-  g.scale(p.flip,1);g.drawImage(p._bmp,-im.ax*w,-h,w,h);g.restore();
+  g.beginPath();g.rect(-w,-h*gr-2,w*2,h*gr+4);g.clip();
+  g.scale(p.flip,1);g.drawImage(fadedImg(im),-im.ax*w,-h,w,h);g.restore();
 }
 /* ---------- hero garden ---------- */
 const cv=document.getElementById("garden"),ctx=cv.getContext("2d");
-let DPR=1,W,H,plants=[],bees=[],flies=[],grass=[],start=performance.now(),mouse=null,sky=null,layers=[];
+let W,H,plants=[],bees=[],flies=[],grass=[],start=performance.now(),mouse=null,sky=null,layers=[];
 const HMUL={foxglove:[.44,.54],lupine:[.32,.40],tulip:[.20,.25],hyacinth:[.15,.18],daffodil:[.19,.24],anemone:[.13,.17],ixia:[.2,.26],delphinium:[.4,.5],icepoppy:[.16,.2],iris:[.26,.32],muscari:[.08,.11],nigella:[.12,.16]};
 function off(w,h,r){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*r));c.height=Math.max(1,Math.round(h*r));const g=c.getContext("2d");g.setTransform(r,0,0,r,0,0);return{c,g,r}}
 function buildSky(){const d=Math.min(devicePixelRatio||1,2);const o=off(W,H,d),g=o.g;
@@ -1100,7 +1112,7 @@ function drawSun(el){
 function build(keepGrown){
   const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;
   cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
-  layers=[null,null,null];DPR=d;
+  layers=[off(W,H,d),off(W,H,d),null];
   buildSky();plants=[];clumps=null;
   const L=[{n:Math.round(W/80),s:.55,base:H*.85,mix:["foxglove","iris","lupine","foxglove","iris"]},{n:Math.round(W/92),s:.78,base:H*.925,mix:["lupine","iris","tulip","daffodil","hyacinth","anemone","ixia","icepoppy","muscari","muscari","nigella"]},{n:Math.round(W/125),s:1.02,base:H+8,mix:["tulip","daffodil","hyacinth","anemone","ixia","icepoppy","muscari","nigella","tulip","daffodil","muscari","nigella","anemone","icepoppy","nigella","muscari","nigella"]}];
   const k=Math.min(1.25,Math.max(.75,W/1100));
@@ -1114,9 +1126,9 @@ function build(keepGrown){
   if(IMGBANK.amaryllis){const h=H*rnd(.3,.34)*.78*1.15;plants.push({type:"amaryllis",layer:1,x:rnd(.25,.75)*W,base:H*.925+rnd(-4,6),h,s:.78*k,fl:BANK.tulip[0],lv:pick(LEAVES),delay:keepGrown?-99:rnd(.3,1.2)+.35,dur:rnd(2,2.8),ph:rnd(0,6.28),lean:rnd(-.03,.03),side:1,seed:Math.random(),j:Array.from({length:120},()=>Math.random()),img:pick(IMGBANK.amaryllis),flip:Math.random()<.5?1:-1})}
   plants.sort((a,b)=>a.layer-b.layer||b.h-a.h);
   grass=[];for(let x=-10;x<W+10;x+=rnd(2.5,5))grass.push({x,h:rnd(6,22)*Math.min(1.2,Math.max(.8,W/1100)),lean:rnd(-.35,.35),ph:rnd(0,6.28),c:pick(["#4f6d39","#5a7a40","#445f31","#66864a","#3f5a2f"]),w:rnd(1.4,2.6)});
-  if(!bees.length){bees=makeBees(5,W,H*.8,22,28);
+  if(!bees.length){bees=makeBees(Math.max(4,Math.round(W/240)),W,H*.8,22,28);
     bees.forEach(b=>{b.target=()=>{const p=pick(plants.filter(p=>p.layer===2&&p.type!=="tulip"));return p?p.x:rnd(0,W)};b.targetY=()=>rnd(H*.5,H*.85)})}
-  if(!flies.length)flies=makeBees(3,W,H*.7,29,37);
+  if(!flies.length)flies=makeBees(Math.max(2,Math.round(W/450))+2,W,H*.7,29,37);
 }
 function stemPt(p,f,g,sw){return{x:p.x+(sw+p.lean)*p.h*f*f,y:p.base-p.h*g*f}}
 function hill(g,y,c1,c2,amp,seed){g.beginPath();g.moveTo(0,H);g.lineTo(0,y);for(let x=0;x<=W+40;x+=30)g.lineTo(x,y+Math.sin(x*.006+seed)*amp+Math.sin(x*.017+seed*2)*amp*.4);g.lineTo(W,H);g.closePath();
@@ -1171,7 +1183,7 @@ function makeClumps(){
     clumps.push({li,base:base+rnd(-4,6),c,x:(i+rnd(.1,.9))/n*W-dw/2,w:dw,h:hh,ph:rnd(0,6.28),flip:Math.random()<.5,a:rnd(.75,.95)});
   }}
 }
-function drawClumps(g,li,el){
+function drawClumps(g,li,el){return;
   if(!GRI||!GRI.complete||!GRI.naturalWidth)return false;
   if(!clumps||!clumps.length)makeClumps();
   for(const k of clumps){if(k.li!==li)continue;const sh=Math.sin(el*.9+k.ph)*.06;g.save();g.globalAlpha=k.a;g.translate(k.x,k.base);g.transform(1,0,-sh,1,0,0);
@@ -1189,7 +1201,7 @@ function treeCanvas(){
 }
 function drawTree(el){
   if(!TRI||!TRI.complete||!TRI.naturalWidth)return;
-  const g=ease((el-.2)/3),h=H*.3*(.6+.4*g),w=h*TRD.w/TRD.h,x=W*.09,y=H*.7,sw=Math.sin(el*.5)*.012;
+  const g=ease((el-.2)/3),h=H*.3*(.6+.4*g),w=h*TRD.w/TRD.h,x=W*.15,y=H*.64,sw=Math.sin(el*.5)*.012;
   ctx.save();ctx.globalAlpha=.9*Math.min(1,g*1.5);ctx.translate(x,y);ctx.transform(1,0,-sw,1,0,0);ctx.drawImage(treeCanvas(),-w/2,-h,w,h);
   ctx.globalCompositeOperation="source-atop";ctx.fillStyle="rgba(238,176,170,.22)";ctx.fillRect(-w/2,-h,w,h);ctx.restore();
 }
@@ -1228,23 +1240,15 @@ cv.parentElement.addEventListener("pointerleave",()=>mouse=null);
 const rg=document.getElementById("regrow");
 if(rg)rg.addEventListener("click",()=>{start=performance.now();plants.forEach(p=>p.delay=rnd(0,1.4)+p.layer*.35);if(reduce)drawGarden(99)});
 
-/* ---------- background bees across the page (one small canvas each, moved by transform) ---------- */
-document.getElementById("bees").remove();
-let BW=innerWidth,BH=innerHeight;addEventListener("resize",()=>{BW=innerWidth;BH=innerHeight});
-const sprites=[];
-function mkSprite(b,kind){const sz=Math.ceil(b.len*(kind==="b"?2.6:2.2)),d=Math.min(devicePixelRatio||1,2),c=document.createElement("canvas");c.width=c.height=Math.ceil(sz*d);
-  Object.assign(c.style,{position:"fixed",left:"0",top:"0",width:sz+"px",height:sz+"px",pointerEvents:"none",zIndex:"0",willChange:"transform"});c.setAttribute("aria-hidden","true");document.body.appendChild(c);
-  const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);sprites.push({b,kind,c,g,sz})}
-makeBees(3,BW,BH,18,22).forEach(b=>mkSprite(b,"b"));
-makeBees(2,BW,BH,24,31).forEach(b=>mkSprite(b,"f"));
-function drawPageBees(time){for(const s of sprites){const b=s.b;if(!reduce)(s.kind==="b"?stepBee:stepButterfly)(b,BW,BH,null);
-  s.g.clearRect(0,0,s.sz,s.sz);const x=b.x,y=b.y;b.x=s.sz/2;b.y=s.sz/2;if(s.kind==="b")drawBee(s.g,b,time,b.len);else drawButterfly(s.g,b,time);b.x=x;b.y=y;
-  s.c.style.transform=`translate(${(x-s.sz/2).toFixed(1)}px,${(y-s.sz/2).toFixed(1)}px)`}}
+/* ---------- background bees across the page ---------- */
+const bc=document.getElementById("bees"),bx=bc.getContext("2d");let BW,BH,pageBees=[];
+function bsize(){const d=Math.min(devicePixelRatio||1,1.25);BW=innerWidth;BH=innerHeight;bc.width=BW*d;bc.height=BH*d;bx.setTransform(d,0,0,d,0,0);if(!pageBees.length)pageBees=makeBees(Math.max(3,Math.round(BW/320)),BW,BH,18,22)}
+bsize();addEventListener("resize",bsize);
+let pageFlies=[];function drawPageBees(time){bx.clearRect(0,0,BW,BH);if(!pageFlies.length)pageFlies=makeBees(Math.max(2,Math.round(BW/600)),BW,BH,24,31);for(const b of pageBees){if(!reduce)stepBee(b,BW,BH,null);drawBee(bx,b,time,b.len)}for(const f of pageFlies){if(!reduce)stepButterfly(f,BW,BH);drawButterfly(bx,f,time)}}
 
 if(reduce){drawGarden(99);drawPageBees(0);return}
 let heroVisible=true;new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting}).observe(cv);
-let shown=null;function showSprites(v){if(shown===v)return;shown=v;for(const s of sprites)s.c.style.display=v?"block":"none"}
-let fr=0;function loop(now){showSprites(!heroVisible);const t=(now-start)/1000;fr++;if(heroVisible&&(t<6||fr%2))drawGarden(t);if(!heroVisible||(fr&1))drawPageBees(now/1000);requestAnimationFrame(loop)}
+function loop(now){const t=(now-start)/1000;if(heroVisible)drawGarden(t);drawPageBees(now/1000);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 })();
 
