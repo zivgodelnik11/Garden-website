@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Noto+Serif+Display:ital,wght@1,400;1,500&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<script>(function(){var m;try{m=localStorage.getItem("gardenTheme")}catch(e){}var h=new Date().getHours();var n=m?m==="night":(h>=18||h<6);if(n)document.documentElement.classList.add("night")})();</script>
 <style>
 /* Layout idea: a Victorian botanical journal — dusk-purple hero where the garden grows up from the soil, then aged parchment plates, ledgers and seed packets in plum and moss. */
 :root{
@@ -42,6 +43,42 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 #bees{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 main,nav.top,.ledger,footer{position:relative;z-index:1}
+
+/* ---------- מצב לילה ---------- */
+#nightsky{position:absolute;inset:0;width:100%;height:100%}
+html.night{
+  --paper:#0e1530;--card:#151f42;--ink:#e4e8fb;--muted:#a3acd0;--plum:#cbb8ff;--violet:#9f8cff;--lav:#27305e;
+  --sage:#9cc08a;--sky:#9cc2f2;--skyl:#16224a;--moss:#0b1326;--gold:#e8cf7a;--line:#2b3a6b;--cream:#e6ecff;
+  --shadow:0 1px 1px rgba(0,0,0,.3),0 12px 28px -8px rgba(0,0,0,.6);color-scheme:dark}
+html.night body{background:radial-gradient(1400px 900px at 50% 0%,#1c2a5a,var(--paper) 60%,#0a1026);background-color:var(--paper)}
+.hero-night{position:absolute;inset:0;background:url("img/aa18018fcc.webp") center bottom/cover no-repeat;opacity:0;transition:opacity 3s ease-in-out;pointer-events:none}
+html.night .hero-night{opacity:1}
+.hero-dusk{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(70,40,110,.55) 0%,rgba(190,80,90,.45) 38%,rgba(255,140,70,.55) 58%,rgba(120,50,70,.35) 100%);mix-blend-mode:multiply}
+.hero-dusk.go{animation:dusk 3.2s ease-in-out}
+.hero-dusk.dawn{background:linear-gradient(180deg,rgba(90,80,170,.4) 0%,rgba(255,170,190,.5) 40%,rgba(255,200,140,.55) 60%,rgba(160,120,150,.3) 100%)}
+@keyframes dusk{0%{opacity:0}45%{opacity:1}100%{opacity:0}}
+html.night .cloud{filter:brightness(.48) saturate(.3)}
+html.night .title-img img{filter:brightness(2.7) saturate(.22) drop-shadow(0 0 16px rgba(190,205,255,.4))}
+html.night .ledger,html.night footer{background:linear-gradient(180deg,#18244d,#111a3a);color:#c9d6f5;border-color:#33477e}
+html.night .stat b{color:#d9ccff}html.night .stat span{color:#a9b9e0}html.night .stat{border-color:rgba(160,180,230,.18)}
+html.night footer .sig{color:#d9ccff}
+html.night .about-photo,html.night .g-item,html.night .t-item{background:#1b2650}
+html.night .about-photo figcaption,html.night .g-item figcaption,html.night .t-item span{color:#c3cdf0}
+html.night .lb-photo{background:#0e1530}
+html.night .card .art,html.night .m-art{filter:brightness(.84) saturate(.92)}
+html.night .cloud{opacity:.55!important}html.night .c3{display:none}
+html.night dialog::backdrop{background:rgba(4,8,24,.75)}
+html.night .sg-card{background:#18234a}html.night .sprout{background:#1a2a3f}
+
+html.night .eyebrow{color:#d8e2ff!important}
+html.night nav.top{background:rgba(14,21,48,.93)}
+body,nav.top,.card,.cal,.ab,.ledger,footer,.forecast,.g-item,.t-item,.about-photo{transition:background-color 2.4s ease .6s,color 2.4s ease .6s,border-color 2.4s ease .6s}
+.title-img img,.cloud,.eyebrow{transition:filter 3s ease,opacity 3s ease,color 3s ease}
+.theme-tog{position:fixed;bottom:18px;left:18px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--plum);font-size:22px;line-height:1;cursor:pointer;box-shadow:var(--shadow);display:grid;place-items:center}
+.theme-tog:hover{transform:scale(1.06)}
+nav.top .nav-night{border:1px solid var(--line);background:var(--card);color:var(--plum);border-radius:999px;padding:4px 14px;margin-inline-start:10px;font-size:15px;cursor:pointer;white-space:nowrap}
+nav.top .nav-night:hover{background:var(--lav)}
+@media (max-width:600px){.theme-tog{width:40px;height:40px;font-size:18px;bottom:12px;left:12px}}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;height:clamp(600px,86vh,780px);overflow:hidden;color:var(--cream);
@@ -103,7 +140,15 @@ section{padding:72px 0 16px}
 .ab small{display:block;color:var(--sky);font-size:13px;letter-spacing:.15em;margin-bottom:2px}
 .about-photo{margin:0;background:#fbf7ec;padding:12px 12px 36px;box-shadow:var(--shadow);transform:rotate(-1.5deg);position:relative;min-height:420px;display:flex}
 .about-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.12) saturate(.95)}
-.about-photo::after{content:"מיד אחרי הקיץ, לפני שמשהו התחיל לצמוח";position:absolute;bottom:8px;inset-inline:0;text-align:center;font-style:italic;color:var(--muted);font-size:15px}
+.about-photo figcaption{position:absolute;bottom:8px;inset-inline:0;text-align:center;font-style:italic;color:var(--muted);font-size:15px}
+.about-photo img{transition:opacity .45s ease}
+.about-photo img.fade{opacity:0}
+.photo-col{display:flex;flex-direction:column;gap:14px}
+.seasons{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.seasons button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 16px;border-radius:999px;cursor:pointer;transition:all .2s}
+.seasons button:hover{color:var(--plum,#5b2a4e)}
+.seasons button.on{background:#5b2a4e;border-color:#5b2a4e;color:#fff}
+.seasons button i{font-style:normal;margin-inline-start:5px}
 .wild-box{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;color:var(--muted)}
 .wild-box b{color:var(--sky);margin-inline-end:4px;font-weight:500}
 
@@ -166,9 +211,11 @@ section{padding:72px 0 16px}
 .card .art svg{width:68%;height:84%;filter:saturate(.9) sepia(.08)}
 .plate{position:absolute;bottom:6px;inset-inline-end:10px;font-family:var(--display);font-size:14px;color:var(--muted);direction:ltr}
 .badge{position:absolute;top:8px;inset-inline-start:8px;color:var(--sky);font-size:12.5px;padding:1px 8px;border:1px solid var(--sky);border-radius:2px;background:rgba(247,241,226,.8)}
+.badge.sprout{color:#4f6e2e;border:1.5px solid #6d8f45;background:rgba(238,244,228,.92);transform:rotate(-4deg);font-weight:700;letter-spacing:.03em}
 .badge.now{color:var(--plum);border:1.5px solid var(--plum);transform:rotate(-4deg);font-weight:700;letter-spacing:.05em}
 .sbadge{position:absolute;top:8px;inset-inline-end:8px;font-size:12.5px;padding:1px 8px;border-radius:2px;background:rgba(247,241,226,.85);border:1px solid currentColor}
-.st-ground{color:#4e6b3a}.st-fridge{color:#3f6a9a}.st-sown{color:#8a6a24}.st-est{color:var(--plum)}.st-planned{color:var(--muted)}
+.st-ground{color:#4e6b3a}.st-fridge{color:#3f6a9a}
+.st-pot{color:#a0522d}.st-sown{color:#8a6a24}.st-est{color:var(--plum)}.st-planned{color:var(--muted)}
 .chip.st-now{color:var(--plum);border-color:var(--plum)}
 .chip.st-now[aria-pressed="true"]{color:var(--cream)}
 .chip.st-ground[aria-pressed="true"],.chip.st-fridge[aria-pressed="true"],.chip.st-sown[aria-pressed="true"],.chip.st-est[aria-pressed="true"],.chip.st-planned[aria-pressed="true"]{color:var(--cream)}
@@ -184,7 +231,7 @@ section{padding:72px 0 16px}
 .cal{background:var(--card);border:1px solid var(--line);padding:20px;overflow-x:auto;box-shadow:var(--shadow),inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--line)}
 .cal-grid{display:grid;grid-template-columns:220px repeat(12,minmax(38px,1fr));min-width:760px}
 .cal-grid .m{font-size:14px;text-align:center;color:var(--muted);padding:4px 0 8px;cursor:pointer;border:none;background:none;border-bottom:2px solid var(--line)}
-.cal-grid .m.cur{color:var(--plum);font-weight:700}
+.cal-grid .m.cur{color:#fff;font-weight:700;background:#5a7fa8!important;border-radius:0;position:relative}
 .cal-grid .m[aria-pressed="true"]{background:var(--lav);color:var(--plum)}
 .cal-grid .name{font-size:15.5px;align-self:center;padding:3px 0;padding-inline-end:8px;line-height:1.3;cursor:pointer;border-bottom:1px dotted var(--line)}
 .cal-grid .name:hover{color:var(--plum)}
@@ -193,7 +240,7 @@ section{padding:72px 0 16px}
 .cell.leaf::before{content:"";position:absolute;inset:12px 0;background:repeating-linear-gradient(90deg,var(--sage) 0 3px,transparent 3px 7px);opacity:.6}
 .cell.start::before{border-start-start-radius:999px;border-end-start-radius:999px}
 .cell.end::before{border-start-end-radius:999px;border-end-end-radius:999px}
-.cell.curcol{background:rgba(134,87,163,.08)}
+.cell.curcol{background:rgba(90,127,168,.17);box-shadow:inset 1px 0 0 rgba(90,127,168,.45),inset -1px 0 0 rgba(90,127,168,.45)}
 .cal-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
 .cal-legend i{display:inline-block;width:22px;height:10px;border-radius:9px;vertical-align:middle;margin-inline-end:6px}
 .now-box{margin-top:16px;padding:14px 16px;background:var(--lav);display:flex;gap:8px;flex-wrap:wrap;align-items:center;border:1px dashed var(--violet)}
@@ -275,6 +322,32 @@ dialog::backdrop{background:rgba(31,20,40,.6)}
 .fact{border:1px solid var(--line);padding:6px 12px}
 .fact small{display:block;color:var(--sky);font-size:12.5px;letter-spacing:.1em}
 .fact b{font-weight:500}
+.pphotos{margin-top:12px}
+.pphotos small{display:block;color:var(--sky);font-size:13px;letter-spacing:.08em;margin-bottom:6px}
+.pp-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.pp{flex:none;border:none;padding:4px 4px 4px;background:#fbf7ec;box-shadow:var(--shadow);cursor:zoom-in;transform:rotate(-1deg)}
+.pp:nth-child(even){transform:rotate(1.2deg)}
+.pp img{display:block;width:96px;height:96px;object-fit:cover}
+html.night .pp{background:#1b2650}
+.camb{position:absolute;bottom:8px;inset-inline-end:8px;z-index:2;font-size:12.5px;padding:1px 8px;border-radius:999px;background:rgba(255,253,245,.9);color:var(--plum);border:1px solid var(--line)}
+html.night .camb{background:rgba(21,31,66,.9)}
+.sprout{margin-top:12px;background:#eef4e4;padding:10px 14px;border-inline-start:3px solid #7a9a52}
+.sprout small,.sg-card small{display:block;color:#5f7d3c;font-size:13px;letter-spacing:.08em;margin-bottom:2px}
+.art-tog{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:4px;z-index:2}
+.art-tog button{font:inherit;font-size:13px;border:1px solid var(--line);background:rgba(255,253,245,.9);color:var(--muted);padding:3px 12px;border-radius:999px;cursor:pointer}
+.art-tog button.on{background:#5f7d3c;border-color:#5f7d3c;color:#fff}
+.m-art img.sprout-img{max-height:300px;max-width:100%;object-fit:contain}
+.sprout-guide{margin-top:26px;border:1px solid var(--line);background:var(--card);padding:6px 18px}
+.sprout-guide summary{cursor:pointer;padding:12px 0;font-size:19px;color:#5f7d3c;list-style:none}
+.sprout-guide summary::-webkit-details-marker{display:none}
+.sprout-guide summary::before{content:"🌱 ";}
+.sprout-guide summary span{font-size:14px;color:var(--muted);margin-inline-start:8px}
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding-bottom:16px}
+.sg-card{display:flex;gap:10px;align-items:flex-start;text-align:start;background:#f7f9ef;border:1px solid var(--line);padding:10px;cursor:pointer;font:inherit;color:inherit}
+.sg-card .sg-img{flex:none;width:70px;height:70px;display:grid;place-items:center;background:radial-gradient(ellipse,#fffbe6,#e4efd3);font-size:30px}
+.sg-card .sg-img img{max-width:66px;max-height:66px;object-fit:contain}
+.sg-card b{display:block;color:var(--plum,#5b2a4e);font-weight:400;font-size:16px}
+.sg-card p{margin:2px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink,#3b2a35)}
 .journal{margin-top:12px;background:var(--lav);padding:10px 14px;border-inline-start:3px solid var(--violet)}
 .journal small{display:block;color:var(--plum);font-size:12.5px;letter-spacing:.15em}
 .fun{border-inline-start:3px solid var(--sky);padding-inline-start:12px;margin-top:12px}
@@ -303,6 +376,8 @@ dialog::backdrop{background:rgba(31,20,40,.6)}
 
 <canvas id="bees" aria-hidden="true"></canvas>
 <header class="hero">
+  <div class="hero-night" aria-hidden="true"></div><div class="hero-dusk" id="heroDusk" aria-hidden="true"></div>
+  <canvas id="nightsky" aria-hidden="true"></canvas>
   <canvas id="garden" aria-hidden="true"></canvas>
   <div class="clouds" aria-hidden="true"><img class="cloud c1" alt="" src="img/419199c524.webp"><img class="cloud c2" alt="" src="img/419199c524.webp"><img class="cloud c3" alt="" src="img/419199c524.webp"></div>
   <div class="wrap hero-text">
@@ -311,6 +386,7 @@ dialog::backdrop{background:rgba(31,20,40,.6)}
       </div>
   <button class="regrow" id="regrow" type="button">לגדל מחדש</button>
 </header>
+<button class="theme-tog" id="themeTog" type="button" aria-label="מצב לילה"></button>
 <div class="ledger"><div class="wrap stats" id="stats"></div></div>
 
 <nav class="top" aria-label="ניווט">
@@ -320,6 +396,7 @@ dialog::backdrop{background:rgba(31,20,40,.6)}
     <a href="#timeline">ההתפתחות</a>
     <a href="#gallery">גלריה</a>
     <a href="#bloom">לוח פריחה</a>
+    <button class="nav-night" id="navNight" type="button"></button>
   </div>
 </nav>
 
@@ -330,7 +407,7 @@ dialog::backdrop{background:rgba(31,20,40,.6)}
       <h2><small>פרק א'</small>על הגינה</h2>
       <p>גינת קוטג' עם פרחים גבוהים ודרמטיים, הרבה בצלים, וגוונים של סגול וורוד.</p>
     </div>
-    <div class="about-wrap"><div class="about" id="about"></div><figure class="about-photo"><img src="img/9bf32b1668.webp" alt="הגינה מיד אחרי הקיץ: גדר קנים עם לפופית, סולם עץ ומשטח בטון באמצע"></figure></div>
+    <div class="about-wrap"><div class="about" id="about"></div><div class="photo-col"><div class="seasons" id="seasons" role="tablist" aria-label="עונות"></div><figure class="about-photo"><img id="seasonImg" src="img/9bf32b1668.webp" alt="הגינה לאורך העונות"><figcaption id="seasonCap">מיד אחרי הקיץ, לפני שמשהו התחיל לצמוח</figcaption></figure></div></div>
     <div class="wild-box"><b>צמחי בר שקיבלו אישור להישאר:</b> <span id="wild"></span></div>
   </section>
 
@@ -346,6 +423,7 @@ dialog::backdrop{background:rgba(31,20,40,.6)}
     </div>
     <div class="controls" style="margin-top:-10px"><div id="statuses" style="display:flex;gap:8px;flex-wrap:wrap"></div><span id="count" class="count"></span></div>
     <div class="grid" id="grid"></div>
+    <details class="sprout-guide" id="sproutGuide"><summary>מדריך זיהוי נבטים<span>מה יצא מהאדמה? ככה נראים הנבטים של מה שנזרע</span></summary><div class="sg-grid" id="sgGrid"></div></details>
   </section>
 
 
@@ -382,7 +460,7 @@ dialog::backdrop{background:rgba(31,20,40,.6)}
     <div class="forecast">
       <h3 class="fc-title">צפי לאביב</h3>
       <p class="fc-sub">הערכה ריאלית לשנה הראשונה, אחרי איבודים לחלזונות, ריקבון ונבטים שלא שרדו.</p>
-      <div class="fc-total"><b>~190</b><span>צמחים פורחים באביב</span><small>בלי החמציץ, הפרגים שזרעו את עצמם והצמחים הקיימים</small></div>
+      <div class="fc-total"><b>~220</b><span>צמחים פורחים באביב</span><small>בלי החמציץ, הפרגים שזרעו את עצמם והצמחים הקיימים</small></div>
       <div class="fc-grid">
         <div><h4>פקעות ובצלים</h4><div id="fcBulbs"></div></div>
         <div><h4>מזרעים</h4><div id="fcSeeds"></div></div>
@@ -397,59 +475,91 @@ dialog::backdrop{background:rgba(31,20,40,.6)}
 
 </main>
 
-<footer><div class="wrap"><span class="sig">Ziv &amp; Nahshol's Garden</span>גינת קוטג' על חוף הכרמל · האתר גדל יחד עם הגינה</div></footer>
+<footer><div class="wrap"><span class="sig">Ziv &amp; Nahshol's Garden</span>האתר גדל יחד עם הגינה</div></footer>
 
 <dialog id="plantDlg" aria-labelledby="pTitle"><div style="position:relative"><button class="x" data-close aria-label="סגירה">×</button><div class="m-grid"><div class="m-art" id="pArt"></div><div class="m-body" id="pBody"></div></div></div></dialog>
 <dialog id="lbDlg" class="lb" aria-label="תצוגת תמונה"><div style="position:relative"><button class="x" data-close aria-label="סגירה">×</button><div id="lbImg"></div><div class="lb-cap"><span id="lbCap"></span><div class="lb-nav"><button id="lbPrev">→ הקודמת</button><button id="lbNext">הבאה ←</button></div></div></div></dialog>
 
 <script id="garden-images">
-window.GARDEN_IMAGES={"daffodil": [{"src": "img/87f1508ddd.webp", "ax": 0.442, "file": "img/daffodil-1.webp"}], "butterfly": {"left": "img/c5deef6aac.webp", "right": "img/3e03351762.webp", "body": "img/ea9cc8487e.webp", "cx": 180, "w": 360, "h": 252, "bw": 12}, "bee": {"body": "img/fe5f40e609.webp", "wing": "img/6a539a8f17.webp", "bw": 300, "bh": 171, "ww": 260, "wh": 92, "ax": 0.535, "ay": 0.13, "wbx": 0.02, "wby": 0.63}, "hyacinth": [{"src": "img/1dd937be6c.webp", "ax": 0.456, "file": "img/hyacinth-1.webp"}, {"src": "img/12a869f32c.webp", "ax": 0.456, "file": "img/hyacinth-1-alt.webp"}], "tulip": [{"src": "img/b873b6e7a1.webp", "ax": 0.452, "file": "img/tulip-purple.webp"}, {"src": "img/2eaaa1cfa1.webp", "ax": 0.457, "file": "img/tulip-pink.webp"}], "lupine": [{"src": "img/eaba1f9358.webp", "ax": 0.44, "file": "img/lupine-1.webp"}, {"src": "img/af85f59571.webp", "ax": 0.44, "file": "img/lupine-1-alt.webp"}, {"src": "img/eaba1f9358.webp", "ax": 0.44, "file": "img/lupine-2.webp"}, {"src": "img/afdbe9e49b.webp", "ax": 0.44, "file": "img/lupine-2-alt.webp"}], "foxglove": [{"src": "img/936dd5ed81.webp", "ax": 0.527, "file": "img/foxglove-1.webp"}, {"src": "img/2e7ba2f4b3.webp", "ax": 0.527, "file": "img/foxglove-1-alt.webp"}], "grass": {"src": "img/e968405f98.webp", "w": 1400, "h": 351}, "extra": {"wisteria": "img/b4f0a230a8.webp", "amaryllis": "img/7880605f47.webp", "scilla": "img/7a906c5126.webp", "anemone": "img/5f26f7f0d8.webp", "dutch-iris": "img/3c750c2cee.webp", "chinese-narcissus": "img/29209b2477.webp", "ixia": "img/77f82f4210.webp", "yellow-daffodil": "img/af4ecea6e0.webp", "sweet-pea": "img/a9f9bdfe4a.webp", "muscari": "img/9cbefd2629.webp", "artichoke": "img/fcd931419d.webp", "nigella": "img/9dcea8658b.webp", "statice": "img/078d76bf75.webp", "larkspur": "img/559b54df8d.webp", "stock": "img/dcd2452ca5.webp", "morning-glory": "img/be426a72af.webp", "thunbergia": "img/4c0345c8db.webp", "passionflower": "img/e4c79ce804.webp", "angelonia": "img/a49570df7d.webp", "echium": "img/ae889aad25.webp", "tomato": "img/a00c29af38.webp", "agapanthus-like": "img/85cda7470b.webp", "chamomile": "img/1bac983bc9.webp", "iceland-poppy": "img/d297e7f3cc.webp", "poppy": "img/b0ba247bf3.webp", "arisarum": "img/85c672c029.webp", "fumaria": "img/f4f0cdb3bc.webp", "oxalis": "img/398d092bee.webp", "cyperus": "img/5ab9f44959.webp", "monstera": "img/1f32cee64d.webp", "chili": "img/da905ff4dc.webp", "tradescantia": "img/1d571ef93c.webp", "pentas": "img/4f0384a738.webp", "delonix": "img/b05df30296.webp", "pothos": "img/b17ae3921d.webp", "nasturtium": "img/e6825a903c.webp", "zinnia": "img/61ea4e8945.webp", "morning-glory-blue": "img/8f4074583f.webp"}, "anemone": [{"src": "img/19b3e01016.webp", "ax": 0.516, "file": "img/anemone-1.webp"}], "ixia": [{"src": "img/b8381b6909.webp", "ax": 0.374, "file": "img/ixia-1.webp"}], "amaryllis": [{"src": "img/49107ccf3a.webp", "ax": 0.436, "file": "img/amaryllis-1.webp"}], "delphinium": [{"src": "img/48e16e3e4b.webp", "ax": 0.53, "file": "img/delphinium-1.webp"}], "icepoppy": [{"src": "img/9ba3ec5402.webp", "ax": 0.465, "file": "img/icepoppy-1.webp"}], "iris": [{"src": "img/6a1bbf8e28.webp", "ax": 0.478, "file": "img/iris-1.webp"}], "muscari": [{"src": "img/bb267a5166.webp", "ax": 0.447, "file": "img/muscari-1.webp"}], "nigella": [{"src": "img/5427e3c938.webp", "ax": 0.446, "file": "img/nigella-1.webp"}], "tree": {"src": "img/260515fca9.webp", "w": 700, "h": 525}, "heron": {"src": "img/ff4f012569.webp", "w": 260, "h": 173}};
+window.GARDEN_IMAGES={"daffodil": [{"src": "img/87f1508ddd.webp", "ax": 0.442, "file": "img/daffodil-1.webp"}], "butterfly": {"left": "img/c5deef6aac.webp", "right": "img/3e03351762.webp", "body": "img/ea9cc8487e.webp", "cx": 180, "w": 360, "h": 252, "bw": 12}, "bee": {"body": "img/fe5f40e609.webp", "wing": "img/6a539a8f17.webp", "bw": 300, "bh": 171, "ww": 260, "wh": 92, "ax": 0.535, "ay": 0.13, "wbx": 0.02, "wby": 0.63}, "hyacinth": [{"src": "img/1dd937be6c.webp", "ax": 0.456, "file": "img/hyacinth-1.webp"}, {"src": "img/12a869f32c.webp", "ax": 0.456, "file": "img/hyacinth-1-alt.webp"}], "tulip": [{"src": "img/b873b6e7a1.webp", "ax": 0.452, "file": "img/tulip-purple.webp"}, {"src": "img/2eaaa1cfa1.webp", "ax": 0.457, "file": "img/tulip-pink.webp"}], "lupine": [{"src": "img/eaba1f9358.webp", "ax": 0.44, "file": "img/lupine-1.webp"}, {"src": "img/af85f59571.webp", "ax": 0.44, "file": "img/lupine-1-alt.webp"}, {"src": "img/eaba1f9358.webp", "ax": 0.44, "file": "img/lupine-2.webp"}, {"src": "img/afdbe9e49b.webp", "ax": 0.44, "file": "img/lupine-2-alt.webp"}], "foxglove": [{"src": "img/936dd5ed81.webp", "ax": 0.527, "file": "img/foxglove-1.webp"}, {"src": "img/2e7ba2f4b3.webp", "ax": 0.527, "file": "img/foxglove-1-alt.webp"}], "grass": {"src": "img/e968405f98.webp", "w": 1400, "h": 351}, "extra": {"wisteria": "img/b4f0a230a8.webp", "amaryllis": "img/7880605f47.webp", "scilla": "img/7a906c5126.webp", "anemone": "img/5f26f7f0d8.webp", "dutch-iris": "img/3c750c2cee.webp", "chinese-narcissus": "img/bf09abbd11.webp", "ixia": "img/77f82f4210.webp", "yellow-daffodil": "img/af4ecea6e0.webp", "sweet-pea": "img/a9f9bdfe4a.webp", "muscari": "img/9cbefd2629.webp", "artichoke": "img/fcd931419d.webp", "nigella": "img/9dcea8658b.webp", "statice": "img/078d76bf75.webp", "larkspur": "img/559b54df8d.webp", "stock": "img/dcd2452ca5.webp", "morning-glory": "img/be426a72af.webp", "thunbergia": "img/4c0345c8db.webp", "passionflower": "img/e4c79ce804.webp", "angelonia": "img/a49570df7d.webp", "echium": "img/ae889aad25.webp", "tomato": "img/a00c29af38.webp", "agapanthus-like": "img/85cda7470b.webp", "chamomile": "img/1bac983bc9.webp", "iceland-poppy": "img/d297e7f3cc.webp", "poppy": "img/b0ba247bf3.webp", "arisarum": "img/85c672c029.webp", "fumaria": "img/f4f0cdb3bc.webp", "oxalis": "img/398d092bee.webp", "cyperus": "img/5ab9f44959.webp", "monstera": "img/1f32cee64d.webp", "chili": "img/da905ff4dc.webp", "tradescantia": "img/1d571ef93c.webp", "pentas": "img/4f0384a738.webp", "delonix": "img/b05df30296.webp", "pothos": "img/b17ae3921d.webp", "nasturtium": "img/e6825a903c.webp", "zinnia": "img/61ea4e8945.webp", "morning-glory-blue": "img/8f4074583f.webp", "ranunculus": "img/ac6fd90557.webp", "calla": "img/bfcd33bf8a.webp", "freesia": "img/6d894a3495.webp", "cyclamen": "img/2bfcde661a.webp", "snapdragon": "img/bbba1c1283.webp", "pansy": "img/6797a34095.webp", "chrysanthemum": "img/9276bfed38.webp", "mona-lavender": "img/1065fcfe35.webp"}, "anemone": [{"src": "img/19b3e01016.webp", "ax": 0.516, "file": "img/anemone-1.webp"}], "ixia": [{"src": "img/b8381b6909.webp", "ax": 0.374, "file": "img/ixia-1.webp"}], "amaryllis": [{"src": "img/49107ccf3a.webp", "ax": 0.436, "file": "img/amaryllis-1.webp"}], "delphinium": [{"src": "img/48e16e3e4b.webp", "ax": 0.53, "file": "img/delphinium-1.webp"}], "icepoppy": [{"src": "img/9ba3ec5402.webp", "ax": 0.465, "file": "img/icepoppy-1.webp"}], "iris": [{"src": "img/6a1bbf8e28.webp", "ax": 0.478, "file": "img/iris-1.webp"}], "muscari": [{"src": "img/bb267a5166.webp", "ax": 0.447, "file": "img/muscari-1.webp"}], "nigella": [{"src": "img/5427e3c938.webp", "ax": 0.446, "file": "img/nigella-1.webp"}], "tree": {"src": "img/260515fca9.webp", "w": 700, "h": 525}, "heron": {"src": "img/ff4f012569.webp", "w": 260, "h": 173}, "moon": "img/f56ff29133.webp", "firefly": {"src": "img/de0b3652a5.webp", "gx": 0.502, "gy": 0.852, "ar": 0.721}};
 </script>
 <script>
 /* ======== נתוני הגינה — כאן מעדכנים ======== */
 const MONTHS=["ינו׳","פבר׳","מרץ","אפר׳","מאי","יוני","יולי","אוג׳","ספט׳","אוק׳","נוב׳","דצמ׳"];
 const MONTHS_FULL=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
 const CATS={flower:"פרחים",tree:"עצים",wild:"צמחי בר",bulb:"בצלים ופקעות",seed:"נזרעו מזרע",climber:"מטפסים",perennial:"רב-שנתיים",foliage:"עלווה",herb:"תבלינים",veg:"ירקות"};
-const STATUS={ground:"באדמה",fridge:"במקרר",sown:"נזרע",est:"ותיק בגינה",planned:"מתוכנן"};
+const STATUS={ground:"באדמה",pot:"בעציץ",fridge:"במקרר",sown:"נזרע",est:"ותיק בגינה",planned:"מתוכנן"};
 const COLORS={purple:"#8e5bb5",pink:"#e48ab0",blue:"#6d8fd6",white:"#f3efe6",yellow:"#f2c94c",orange:"#ec8a3c",red:"#d4553f",green:"#6b8566"};
 
 const PLANTS=[
  /* ---- בצלים באדמה ---- */
- {id:"chinese-narcissus",he:"נרקיס סיני",lat:"Narcissus tazetta 'Chinensis'",cat:"bulb",status:"ground",count:25,colors:["white","yellow"],art:"tazetta",c:"#fff8e1",
+ {id:"chinese-narcissus",he:"נרקיס גליל",lat:"Narcissus 'Galil'",cat:"bulb",status:"ground",count:25,colors:["white"],art:"tazetta",c:"#fffdf6",
   bloom:[12,1,2],planted:"סביב 9 באוקטובר 2026",source:"נקנו ב־9 באוקטובר 2026",where:"פזורים בגינה, גם ליד גדר הקנים",
-  note:"כבר יצאו גושי עלים גדולים. הראשונים שיפרחו, באמצע עד סוף דצמבר.",
+  note:"פורחים עכשיו! הראשונים בגינה שפרחו העונה.",
   fun:"קרוב של הנרקיס המצוי שפורח בר בארץ בחורף. בניגוד לצבעונים, הוא לא צריך קירור כדי לפרוח."},
  {id:"amaryllis",he:"אמריליס ורוד",lat:"Hippeastrum",cat:"bulb",status:"ground",count:2,colors:["pink"],art:"lily",c:"#e98aa8",
   bloom:[4,5],planted:"אמצע אוקטובר 2026",source:"נקנה ב־9 באוקטובר 2026",where:"חצי צל עם שמש צהריים, ליד הצמח דמוי האגפנתוס",
   note:"מוציא עלים חדשים. יש נקודות אדומות קטנות שכדאי לעקוב אחריהן.",
   fun:"מה שנמכר כ'אמריליס' הוא בכלל Hippeastrum מדרום אמריקה. האמריליס האמיתי הוא סוג אחר, מדרום אפריקה."},
- {id:"scilla",he:"בן-חצב יקינתוני",lat:"Scilla hyacinthoides",cat:"bulb",status:"ground",count:1,colors:["blue","purple"],art:"spike",c:"#8a8fd8",
+ {id:"scilla",sprouted:true,he:"בן-חצב יקינתוני",lat:"Scilla hyacinthoides",cat:"bulb",status:"ground",count:1,colors:["blue","purple"],art:"spike",c:"#8a8fd8",
   bloom:[3,4],planted:"סוף אוקטובר–תחילת נובמבר 2026",source:"נקנה ב־9 באוקטובר 2026",where:"",
   note:"השושנת כבר בחוץ.",
   fun:"מוציא עמוד פרחים גבוה עם עשרות כוכבים קטנים בכחול-לילך."},
- {id:"anemone",he:"כלנית",lat:"Anemone coronaria",cat:"bulb",status:"ground",count:10,colors:["red","pink","purple","white"],art:"anemone",c:"#d64a5b",
+ {id:"anemone",sprouted:true,he:"כלנית",lat:"Anemone coronaria",cat:"bulb",status:"ground",count:10,colors:["red","pink","purple","white"],art:"anemone",c:"#d64a5b",
   bloom:[1,2,3],planted:"סוף אוקטובר–תחילת נובמבר 2026",source:"נקנו ב־9 באוקטובר 2026, תערובת צבעים",where:"",
   note:"העלים הראשונים יצאו בערך שלושה שבועות אחרי השתילה.",
   fun:"הכלנית נבחרה ב-2013 לפרח הלאומי של ישראל."},
- {id:"dutch-iris",he:"אירוס הולנדי",lat:"Iris × hollandica",cat:"bulb",status:"ground",count:10,colors:["blue","purple"],art:"iris",c:"#5f6fc9",
+ {id:"ranunculus",he:"נורית",lat:"Ranunculus asiaticus",cat:"bulb",status:"ground",count:10,colors:["pink","white","yellow"],art:"anemone",c:"#f2a7b5",
+  bloom:[2,3,4],planted:"28 בנובמבר 2026",source:"ורוד, לבן וצהוב",where:"",
+  note:"",
+  fun:"נורית אסיה גדלה בר גם בארץ, בעיקר באדום. הנוריות הכפולות שנראות כמו ורדים קטנים פותחו ממנה."},
+ {id:"calla",he:"קאלה לבנה",lat:"Zantedeschia aethiopica",cat:"bulb",status:"ground",count:2,colors:["white"],art:"tazetta",c:"#f6f1e4",
+  bloom:[2,3,4,5],planted:"28 בנובמבר 2026",source:"",where:"",
+  note:"",
+  fun:"החלק הלבן הוא בכלל לא עלה כותרת אלא עלה עוטף שנקרא מתחלת. הפרחים האמיתיים זעירים ויושבים על השרביט הצהוב שבמרכז."},
+ {id:"freesia",he:"פרזיה",lat:"Freesia",cat:"bulb",status:"ground",count:10,colors:["purple","white","orange"],art:"ixia",c:"#c9a6e0",
+  bloom:[2,3,4],planted:"28 בנובמבר 2026",source:"",where:"",
+  note:"",
+  fun:"מקורה בדרום אפריקה, והיא קרויה על שם הרופא הגרמני פרידריך פרזה. ידועה בריח המתוק שלה."},
+ {id:"cyclamen",he:"רקפת",lat:"Cyclamen persicum",cat:"bulb",status:"pot",count:"4 עציצים",colors:["pink","white","red"],art:"anemone",c:"#e48ab0",
+  bloom:[11,12,1,2,3],planted:"",source:"נקנו בפריחה, ורוד, לבן ואדום",where:"בכדים",
+  note:"",
+  fun:"הרקפת המצויה גדלה בר בארץ, בין סלעים בחורף. רקפות הגינה הגדולות והצבעוניות פותחו ממנה."},
+ {id:"snapdragon",he:"לוע הארי",lat:"Antirrhinum majus",cat:"flower",status:"ground",count:"",colors:["pink","orange","white"],art:"foxglove",c:"#f0a07a",
+  bloom:[11,12,1,2,3,4,5],planted:"28 בנובמבר 2026",source:"ורוד, כתום ולבן",where:"",
+  note:"פורח עכשיו.",
+  fun:"אם לוחצים בעדינות על צידי הפרח, ה'לוע' נפתח ונסגר כמו פה. רק דבורים כבדות מספיק, כמו דבורות בומבוס, מצליחות לפתוח אותו ולהגיע לצוף."},
+ {id:"pansy",he:"אמנון ותמר",lat:"Viola × wittrockiana",cat:"flower",status:"ground",count:"",colors:["purple","yellow"],art:"anemone",c:"#6b3b8c",
+  bloom:[11,12,1,2,3,4],planted:"28 בנובמבר 2026",source:"",where:"",
+  note:"פורח עכשיו.",
+  fun:"השם האנגלי, Pansy, בא מהמילה הצרפתית pensée, 'מחשבה', כי הפרח נראה כמו פנים מהורהרות. הפרחים גם אכילים, ומקשטים איתם סלטים ועוגות."},
+ {id:"chrysanthemum",resting:true,he:"חרצית ורודה",lat:"Chrysanthemum × morifolium",cat:"perennial",status:"ground",count:"",colors:["pink"],art:"anemone",c:"#d6337f",
+  bloom:[10,11,12,1],planted:"28 בנובמבר 2026",source:"",where:"",
+  note:"לא פורחת כרגע.",
+  fun:"ביפן החרצית היא סמל הקיסר, וכס המלוכה היפני נקרא 'כס החרצית'."},
+ {id:"mona-lavender",he:"מונה לבנדר",lat:"Plectranthus 'Mona Lavender'",cat:"perennial",status:"ground",count:"",colors:["purple"],art:"foxglove",c:"#9b6fcf",
+  bloom:[10,11,12,1,2,3,4],planted:"28 בנובמבר 2026",source:"",where:"",
+  note:"פורח עכשיו.",
+  fun:"למרות השם הוא לא לבנדר. הוא כן מאותה משפחה, השפתניים, יחד עם לבנדר ונענע. השם בא מצבע הפרחים, והצד התחתון של העלים סגול."},
+ {id:"dutch-iris",sprouted:true,he:"אירוס הולנדי",lat:"Iris × hollandica",cat:"bulb",status:"ground",count:10,colors:["blue","purple"],art:"iris",c:"#5f6fc9",
   bloom:[3,4],planted:"סוף אוקטובר–תחילת נובמבר 2026",source:"נקנו ב־9 באוקטובר 2026",where:"",
-  note:"עוד לא יצאו. לבדוק שוב באמצע דצמבר.",
+  note:"התחילו לצאת בתחילת דצמבר, בינתיים רק עלים קטנים.",
   fun:"הכלאה שפותחה בהולנד ממיני אירוס ספרדיים. אחד מפרחי הקטיף האהובים בעולם."},
- {id:"ixia",he:"איקסיה",lat:"Ixia",cat:"bulb",status:"ground",count:25,colors:["pink","white","yellow"],art:"star6",c:"#f09ab8",
+ {id:"ixia",sprouted:true,he:"איקסיה",lat:"Ixia",cat:"bulb",status:"ground",count:25,colors:["pink","white","yellow"],art:"star6",c:"#f09ab8",
   bloom:[3,4,5],planted:"סוף אוקטובר–תחילת נובמבר 2026",source:"נקנו ב־9 באוקטובר 2026",where:"",
-  note:"איטית. לתת לה זמן עד תחילת ינואר.",
+  note:"התחילו לצאת בתחילת דצמבר.",
   fun:"מדרום אפריקה. הפרחים נפתחים רק בשמש ונסגרים בימים מעוננים ובלילה."},
  /* ---- במקרר ---- */
- {id:"tulip",he:"צבעוני",lat:"Tulipa",cat:"bulb",status:"fridge",count:12,colors:["red","white","pink","purple"],art:"tulip",c:"#e46a8e",
-  bloom:[2,3],planted:"במקרר מ-9 באוקטובר 2026",source:"נקנו ב־9 באוקטובר 2026: חבילה אדום-לבן וחבילת תערובת",where:"עציצים, שתילה סביב 6–9 בדצמבר",
+ {id:"tulip",he:"צבעוני",lat:"Tulipa",cat:"bulb",status:"pot",count:12,colors:["red","white","pink","purple"],art:"tulip",c:"#e46a8e",
+  bloom:[2,3],planted:"28 בנובמבר 2026, אחרי קירור במקרר מ-9 באוקטובר",source:"נקנו ב־9 באוקטובר 2026: חבילה אדום-לבן וחבילת תערובת",where:"כולם בעציצים",
   note:"",
   fun:"בהולנד של 1637, בשיא 'מאניית הצבעונים', בצל אחד נמכר במחיר של בית. בארץ צריך לקרר אותו כדי שיפרח."},
- {id:"hyacinth",he:"יקינתון",lat:"Hyacinthus orientalis",cat:"bulb",status:"fridge",count:3,colors:["blue"],art:"spike",c:"#7d7fd6",
-  bloom:[2,3],planted:"במקרר מ-9 באוקטובר 2026",source:"נקנו ב־9 באוקטובר 2026, חבילה כחולה",where:"עציצים, שתילה סביב 6–9 בדצמבר",
+ {id:"hyacinth",he:"יקינתון",lat:"Hyacinthus orientalis",cat:"bulb",status:"ground",count:6,ground:3,colors:["blue"],art:"spike",c:"#7d7fd6",
+  bloom:[2,3],planted:"28 בנובמבר 2026, אחרי קירור במקרר מ-9 באוקטובר",source:"3 נקנו ב־9 באוקטובר 2026 (חבילה כחולה), ועוד 3 בהמשך",where:"3 באדמה ו-3 בעציץ",
   note:"",
   fun:"מגיע במקור מטורקיה ומהלבנון. ריחני מאוד, ועדיף לעבוד עם הבצלים עם כפפות כי הם מגרים את העור."},
- {id:"muscari",he:"כדן",lat:"Muscari",cat:"bulb",status:"fridge",count:10,colors:["blue"],art:"grape",c:"#4f63c4",
-  bloom:[2,3],planted:"במקרר מ-14 באוקטובר 2026 בערך",source:"נקנו",where:"באדמה, שתילה סביב 6–9 בדצמבר",
+ {id:"muscari",he:"כדן",lat:"Muscari",cat:"bulb",status:"ground",count:10,colors:["blue"],art:"grape",c:"#4f63c4",
+  bloom:[2,3],planted:"28 בנובמבר 2026, אחרי קירור במקרר מ-14 באוקטובר",source:"נקנו",where:"באדמה",
   note:"כנראה לא זן מקומי, אז ייתכן שידעך עם השנים.",
   fun:"בלועזית Grape hyacinth: הפרחים נראים כמו אשכול ענבים קטן. בארץ גדלים גם מינים מקומיים, כמו הכדן המצוי."},
  {id:"yellow-daffodil",he:"נרקיס חצוצרה צהוב כפול",lat:"Narcissus",cat:"bulb",status:"fridge",count:5,colors:["yellow"],art:"daffodil",c:"#f2c94c",
@@ -461,13 +571,13 @@ const PLANTS=[
   note:"",
   fun:"החצוצרה שבמרכז נקראת קורונה, והצבע שלה יכול להיות שונה לגמרי מעלי הכותרת."},
  /* ---- נזרעו ---- */
- {id:"lupine",he:"תורמוס ההרים",lat:"Lupinus pilosus",cat:"seed",status:"sown",count:"~45 זרעים",colors:["blue","purple"],art:"spike",c:"#6d8fd6",
+ {id:"lupine",sprouted:true,he:"תורמוס ההרים",lat:"Lupinus pilosus",cat:"seed",status:"sown",count:"~45 זרעים",colors:["blue","purple"],art:"spike",c:"#6d8fd6",
   bloom:[2,3,4],planted:"אמצע נובמבר 2026, לפני הגשם",source:"זרעים",where:"זרע אחד בכל נקודה, פזור בגינה",
-  note:"16 כבר נבטו. אחד צמוד לנרקיס.",
+  note:"26 כבר נבטו. אחד צמוד לנרקיס.",
   fun:"תורמוס בר ישראלי, חד-שנתי, שפורח באביב בכחול-סגול עם כתם לבן שמאדים עם הזמן. בן משפחת הקטניות: מקבע חנקן מהאוויר ומשפר את האדמה לצמחים שיגדלו אחריו."},
- {id:"sweet-pea",he:"טופח ריחני",lat:"Lathyrus odoratus",cat:"seed",status:"sown",count:"3 חבילות זרעים",colors:["pink","purple","white"],art:"pea",c:"#d983c0",
+ {id:"sweet-pea",sprouted:true,he:"טופח ריחני",lat:"Lathyrus odoratus",cat:"seed",status:"sown",count:"3 חבילות זרעים",colors:["pink","purple","white"],art:"pea",c:"#d983c0",
   bloom:[3,4,5],planted:"אמצע נובמבר 2026",source:"3 חבילות זרעים (אחת מהן שמורה לגיבוי)",where:"ליד סולם העץ והגדר",
-  note:"",
+  note:"עד עכשיו נבטו רק 2. ייתכן שיצאו עוד בשבועות הקרובים.",
   fun:"ככל שקוטפים יותר פרחים, הוא פורח יותר. הזרעים לא אכילים, בניגוד לאפונה רגילה."},
  {id:"artichoke",he:"ארטישוק",lat:"Cynara scolymus",cat:"seed",status:"sown",colors:["purple"],art:"artichoke",c:"#9a5fc4",
   bloom:[4,5,6],planted:"אמצע נובמבר 2026",source:"זרעים",where:"",
@@ -477,9 +587,9 @@ const PLANTS=[
   bloom:[3,4,5,6],planted:"אמצע נובמבר 2026",source:"זרעים",where:"",
   note:"",
   fun:"ה'פרח' הצבעוני הוא בעצם גביע נייר ששומר על הצבע גם אחרי ייבוש. גדל בר גם בחוף הכרמל."},
- {id:"nigella",he:"ניגלה / קצח",lat:"Nigella damascena",cat:"seed",status:"sown",colors:["blue","white","pink"],art:"nigella",c:"#7fa2dd",
+ {id:"nigella",sprouted:"maybe",he:"ניגלה / קצח",lat:"Nigella damascena",cat:"seed",status:"sown",colors:["blue","white","pink"],art:"nigella",c:"#7fa2dd",
   bloom:[3,4,5],planted:"אמצע נובמבר 2026",source:"זרעים, כולל זרעים שנאספו בעבר",where:"כתמי זריעה כהים",
-  note:"",
+  note:"נראה שהנבטים הראשונים יצאו בתחילת דצמבר, עוד לא בטוח.",
   fun:"בלועזית Love-in-a-mist, בגלל העלווה הדקה שעוטפת את הפרח כמו ערפל. קרובה של הקצח."},
  {id:"larkspur",he:"דלפיניום / דורבן הפרש",lat:"Delphinium",cat:"seed",status:"sown",colors:["blue","purple","pink"],art:"spike",c:"#5b6fd0",
   bloom:[3,4,5],planted:"אמצע נובמבר 2026",source:"זרעים, קוררו יותר משלושה שבועות לפני הזריעה",where:"כתמי זריעה כהים",
@@ -491,8 +601,8 @@ const PLANTS=[
   fun:"גדל בר לאורך חופי הים התיכון. הריח המתקתק שלו מתחזק לקראת ערב."},
  /* ---- מטפסים ---- */
  {id:"morning-glory",he:"לפופית כפנית",lat:"Ipomoea cairica",cat:"climber",status:"est",colors:["purple"],art:"trumpet",c:"#9a6fd0",
-  bloom:[3,4,5,6,7,8,9,10,11,12],where:"על גדר הקנים",
-  note:"מפילה פרחים סגולים על הערוגות.",
+  bloom:[3,4,5,6,7,8,9,10,11],where:"על גדר הקנים",
+  note:"הפסיקה לפרוח בתחילת דצמבר. בעונה היא מפילה פרחים סגולים על הערוגות.",
   fun:"כל פרח פתוח יום אחד בלבד. בחוף כמעט לא מפסיקה לפרוח."},
  {id:"passionflower",he:"שעונית",lat:"Passiflora",cat:"climber",status:"est",colors:["purple","white"],art:"passion",c:"#8e5bb5",
   bloom:[4,5,6,7,8,9,10],where:"על הגדר",
@@ -503,13 +613,13 @@ const PLANTS=[
   note:"נכנסת לתרדמה. ייתכן שיש קרדית אדומה (spider mites).",
   fun:"פורחת מאוחר יותר מהויסטריה הסינית, על צמיחה חדשה, ולפעמים שוב בקיץ. גם פחות אגרסיבית ממנה."},
  {id:"thunbergia",he:"סוזי שחורת עין",lat:"Thunbergia alata",cat:"climber",status:"est",colors:["red"],art:"thunbergia",c:"#c8362f",
-  bloom:[4,5,6,7,8,9,10,11],where:"על הגדר",
+  bloom:[4,5,6,7,8,9,10,11,12],where:"על הגדר",
   note:"",
   fun:"השם המדעי, תונברגיה, הוא על שם קרל פטר תונברג, תלמידו של לינאוס. ה'עין השחורה' היא המרכז הכהה של הפרח."},
  /* ---- רב-שנתיים ---- */
  {id:"angelonia",he:"אנג'לוניה",lat:"Angelonia",cat:"perennial",status:"est",colors:["purple","pink"],art:"spike",c:"#9d6fd0",
   bloom:[4,5,6,7,8,9,10,11],source:"נקנתה לפני הרבה זמן",where:"ליד הגדר",
-  note:"עדיין פורחת.",
+  note:"סיימה לפרוח לעונה הזו, בתחילת דצמבר.",
   fun:"מכונה 'לוע ארי של קיץ': ממשיכה לפרוח גם בחום הכבד."},
  {id:"echium",he:"עכנאי מדיירה",lat:"Echium candicans · Pride of Madeira",cat:"perennial",status:"est",colors:["blue","purple"],art:"spike",c:"#5f7fd6",
   bloom:[3,4,5],where:"בעציץ",
@@ -531,17 +641,17 @@ const PLANTS=[
   bloom:[2,3,4],planted:"זריעה עם הגשמים הקרירים הבאים",where:"",
   note:"בשנה שעברה כבר היו פרגים בגינה, וייתכן שחלקם זרעו את עצמם.",
   fun:"צמח בר חד-שנתי ישראלי שגדל בבתות ובגריגות. לפרח אדום יש בבסיס כל עלה כותרת כתם כהה, שלעתים קרובות מוקף בשוליים לבנים."},
- {id:"arisarum",he:"לופית",lat:"Arisarum vulgare",cat:"wild",status:"est",colors:["purple","green"],art:"lily",c:"#6b4a5e",
+ {id:"arisarum",resting:true,he:"לופית",lat:"Arisarum vulgare",cat:"wild",status:"est",colors:["purple","green"],art:"lily",c:"#6b4a5e",
   bloom:[12,1,2,3],where:"",
-  note:"צמח בר שצומח בגינה מעצמו.",
+  note:"צמח בר שצומח בגינה מעצמו. עוד לא פורח.",
   fun:"הפרח נראה כמו כובע של נזיר: מעטפת מפוספסת בחום-סגול שמסתירה בפנים את המכבד. בלועזית הוא נקרא Friar's cowl, ברדס הנזיר."},
- {id:"fumaria",he:"עשנן",lat:"Fumaria",cat:"wild",status:"est",colors:["pink","purple"],art:"spike",c:"#c77fb8",
+ {id:"fumaria",resting:true,he:"עשנן",lat:"Fumaria",cat:"wild",status:"est",colors:["pink","purple"],art:"spike",c:"#c77fb8",
   bloom:[12,1,2,3,4],where:"",
-  note:"צמח בר שקיבל אישור להישאר.",
+  note:"צמח בר שקיבל אישור להישאר. עוד לא פורח.",
   fun:"השם בא מהמילה הלטינית fumus, עשן: העלווה האפרפרה והדקה נראית מרחוק כמו ענן עשן נמוך."},
- {id:"oxalis",he:"חמציץ נטוי",lat:"Oxalis pes-caprae",cat:"wild",status:"est",colors:["yellow"],art:"star",c:"#f6d14a",
+ {id:"oxalis",resting:true,he:"חמציץ נטוי",lat:"Oxalis pes-caprae",cat:"wild",status:"est",colors:["yellow"],art:"star",c:"#f6d14a",
   bloom:[12,1,2,3,4],where:"שמור הרחק מהבצלים",
-  note:"אוהב אותו, אבל מקפיד שלא יתקרב לבצלים.",
+  note:"אוהב אותו, אבל מקפיד שלא יתקרב לבצלים. עוד לא פורח.",
   fun:"מקורו בדרום אפריקה, אבל הוא כבר מזמן חלק מנוף החורף בארץ. העלים והגבעולים חמצמצים, ומכאן השם. הפרחים נסגרים בלילה ובימים מעוננים."},
  {id:"pentas",he:"פנטס אדום",lat:"Pentas lanceolata",cat:"perennial",status:"est",colors:["red"],art:"star",c:"#d9283a",
   bloom:[4,5,6,7,8,9,10,11],where:"",
@@ -600,12 +710,12 @@ const ABOUT=[
 const WILD=["עשנן","מטפס דמוי מלפפון בר","כנראה חלמית","כף-אווז","כנראה פרגים שזרעו את עצמם"];
 const PLANNED=[
  ["עם הגשמים הקרירים הבאים","בבונג, פרג איסלנדי ורוד ופרג הכרמל"],
- ["בקרוב","פשתה, פעמונית (Campanula medium) במגש"],
+ ["בקרוב","פשתה במגש"],
  ["פברואר","עגבניות שרי במגש"],
  ["מרץ–אפריל","קוסמוס, אסטר, מלפפון, קישוא"]
 ];
 
-const TIMELINE=[{"m": "אוקטובר", "soon": false, "items": [{"date": "9 באוקטובר", "text": "שתילת 25 הנרקיסים הסיניים. הצבעונים (12) והיקינתונים (3) נכנסו למקרר."}, {"date": "בערך 14 באוקטובר", "text": "הכדנים (10) נכנסו למקרר."}, {"date": "אמצע אוקטובר", "text": "שתילת האמריליס הוורוד בפינה המוצלת-חלקית, ליד האגפנתוס."}, {"date": "23 באוקטובר", "text": "הנרקיסים הכפולים הצהובים (5) נכנסו למקרר."}, {"date": "סוף אוקטובר", "text": "זריעת מנתור, עם מעט מים."}, {"date": "סוף אוקטובר–תחילת נובמבר", "text": "שתילת הכלניות (10), האירוסים (10), האיקסיות (25) ובן-החצב היקינתוני."}]}, {"m": "נובמבר", "soon": false, "items": [{"date": "8 בנובמבר", "text": "הנרקיס הלבן-כתום מיודפת נכנס למקרר."}, {"date": "אמצע נובמבר, לפני הגשם", "text": "זריעת תורמוס ההרים (כ-45 זרעים), האפון הריחני (כ-30, ליד הסולם), הארטישוק, העדעד, הקצח ודורבן הפרש."}, {"date": "בערך אמצע נובמבר", "text": "הנרקיסים יצאו עם כמה גושי עלים לכל בצל. שושנת בן-החצב הופיעה, ועלי הכלניות הראשונים יצאו כשלושה שבועות אחרי השתילה."}, {"date": "18–20 בנובמבר", "text": "התורמוסים הראשונים נבטו."}, {"date": "20 בנובמבר", "text": "גושי הנרקיסים הגיעו לגובה של כ-30 ס\"מ. זוהה כף-אווז בין העשבים."}, {"date": "21 בנובמבר", "text": "באמריליס יוצא עלה חדש, ויש כתמים אדומים קטנים לעקוב אחריהם. בכתמים שנזרעו יש הרבה נבטים זעירים. האנג'לוניה עדיין פורחת. נספרו 16 נבטי תורמוס. הופיעו גבעולי הפרחים הראשונים של הנרקיסים, לפחות שניים."}]}, {"m": "מה צפוי בהמשך", "soon": true, "items": [{"date": "תחילת דצמבר", "text": "תמונה מקרוב של הנבטים כדי למיין פרחים מעשבים. זריעת קמומיל ופרג איסלנדי עם הגשם הקר הבא."}, {"date": "6–9 בדצמבר", "text": "שתילת הצבעונים, היקינתונים והכדנים."}, {"date": "אמצע דצמבר", "text": "פריחת הנרקיסים. אם האירוסים עוד לא יצאו, זה הזמן לבדוק."}, {"date": "20 בדצמבר–3 בינואר", "text": "שתילת שני סוגי הנרקיס מהמקרר."}, {"date": "תחילת ינואר", "text": "בדיקת האיקסיות, אם עוד לא יצאו."}]}];
+const TIMELINE=[{"m": "אוקטובר", "soon": false, "items": [{"date": "9 באוקטובר", "text": "שתילת 25 נרקיסי הגליל. הצבעונים (12) והיקינתונים (3) נכנסו למקרר."}, {"date": "בערך 14 באוקטובר", "text": "הכדנים (10) נכנסו למקרר."}, {"date": "אמצע אוקטובר", "text": "שתילת שני האמריליסים הוורודים בפינה המוצלת-חלקית, ליד האגפנתוס."}, {"date": "23 באוקטובר", "text": "הנרקיסים הכפולים הצהובים (5) נכנסו למקרר."}, {"date": "סוף אוקטובר", "text": "זריעת מנתור, עם מעט מים."}, {"date": "סוף אוקטובר–תחילת נובמבר", "text": "שתילת הכלניות (10), האירוסים (10), האיקסיות (25) ובן-החצב היקינתוני."}]}, {"m": "נובמבר", "soon": false, "items": [{"date": "8 בנובמבר", "text": "הנרקיס הלבן-כתום מיודפת נכנס למקרר."}, {"date": "אמצע נובמבר, לפני הגשם", "text": "זריעת תורמוס ההרים (כ-45 זרעים), האפון הריחני (כ-30, ליד הסולם), הארטישוק, העדעד, הקצח ודורבן הפרש."}, {"date": "בערך אמצע נובמבר", "text": "הנרקיסים יצאו עם כמה גושי עלים לכל בצל. שושנת בן-החצב הופיעה, ועלי הכלניות הראשונים יצאו כשלושה שבועות אחרי השתילה."}, {"date": "18–20 בנובמבר", "text": "התורמוסים הראשונים נבטו."}, {"date": "20 בנובמבר", "text": "גושי הנרקיסים הגיעו לגובה של כ-30 ס\"מ. זוהה כף-אווז בין העשבים."}, {"date": "21 בנובמבר", "text": "באמריליס יוצא עלה חדש, ויש כתמים אדומים קטנים לעקוב אחריהם. בכתמים שנזרעו יש הרבה נבטים זעירים. האנג'לוניה עדיין פורחת. נספרו 16 נבטי תורמוס. הופיעו גבעולי הפרחים הראשונים של הנרקיסים, לפחות שניים."}, {"date": "28 בנובמבר", "text": "יום שתילה גדול: 10 נוריות (ורוד, לבן וצהוב), 2 קאלות לבנות, 10 פרזיות והמונה לבנדר. הכדנים והיקינתונים יצאו מהמקרר: 10 כדנים ו-3 יקינתונים לאדמה, 3 יקינתונים לעציץ, וכל 12 הצבעונים לעציצים. נשתלו גם לוע הארי, אמנון ותמר וחרצית ורודה."}]}, {"m": "דצמבר", "soon": false, "items": [{"date": "תחילת דצמבר", "text": "נרקיסי הגליל פורחים, הראשונים העונה. האנג'לוניה והלפופית הכפנית סיימו לפרוח. האירוסים ההולנדיים והאיקסיות התחילו לצאת, בינתיים רק עלים. כבר 26 נבטי תורמוס. נראה שיצאו גם נבטים של קצח, אבל עוד לא בטוח שזה הוא."}]}, {"m": "מה צפוי בהמשך", "soon": true, "items": [{"date": "תחילת דצמבר", "text": "תמונה מקרוב של הנבטים כדי למיין פרחים מעשבים. זריעת קמומיל ופרג איסלנדי עם הגשם הקר הבא."}, {"date": "20 בדצמבר–3 בינואר", "text": "שתילת שני סוגי הנרקיס מהמקרר."}]}];
 
 const GALLERY_PLACEHOLDERS=[];
 
@@ -624,6 +734,14 @@ function petals(n,cx,cy,rx,ry,dist,fill,rot=0,op=1){let s="";for(let i=0;i<n;i++
 const STEM="#6b8566",LEAF="#86a37c";
 const GI=window.GARDEN_IMAGES||{};
 const PLANT_IMG={
+  "mona-lavender":GI.extra&&GI.extra["mona-lavender"],
+  "chrysanthemum":GI.extra&&GI.extra["chrysanthemum"],
+  "pansy":GI.extra&&GI.extra["pansy"],
+  "snapdragon":GI.extra&&GI.extra["snapdragon"],
+  "cyclamen":GI.extra&&GI.extra["cyclamen"],
+  "freesia":GI.extra&&GI.extra["freesia"],
+  "calla":GI.extra&&GI.extra["calla"],
+  "ranunculus":GI.extra&&GI.extra["ranunculus"],
   "morning-glory-blue":GI.extra&&GI.extra["morning-glory-blue"],
   "zinnia":GI.extra&&GI.extra["zinnia"],
   "nasturtium":GI.extra&&GI.extra["nasturtium"],
@@ -747,18 +865,13 @@ document.querySelectorAll("[data-ph]").forEach(el=>{el.outerHTML=ph(el.dataset.p
 
 /* ======== סטטיסטיקות ======== */
 const NOW=new Date().getMonth()+1;
-const bloomingNow=PLANTS.filter(p=>p.bloom.includes(NOW));
+function isNow(p){return (p.bloom.includes(NOW)||p.bloomNow)&&!p.resting}
 const num=x=>typeof x==="number"?x:(parseInt(x)||0);
-const inGround=PLANTS.filter(p=>p.cat==="bulb"&&p.status==="ground").reduce((a,p)=>a+num(p.count),0);
-const inFridge=PLANTS.filter(p=>p.status==="fridge").reduce((a,p)=>a+num(p.count),0);
-const STATS_DEF=[
-  [PLANTS.length,"צמחים בקטלוג"],
-  [inGround+"+","בצלים ופקעות באדמה"],
-  [inFridge,"בצלים מחכים במקרר"],
-  ["16/45","תורמוסים נבטו"],
-  [bloomingNow.length,`פורחים ב${MONTHS_FULL[NOW-1]}`]
-];
-function renderStats(over){const a=STATS_DEF.map((d,k)=>{const o=(over||[])[k]||{};return[(o.n!==undefined&&String(o.n).trim()!=="")?o.n:d[0],(o.t&&String(o.t).trim())?o.t:d[1]]});
+function computeStats(){const inGround=PLANTS.filter(p=>p.cat==="bulb"&&p.status==="ground").reduce((a,p)=>a+num(p.ground??p.count),0);
+  const inFridge=PLANTS.filter(p=>p.status==="fridge").reduce((a,p)=>a+num(p.count),0);
+  return[[PLANTS.length,"צמחים בקטלוג"],[inGround+"+","בצלים ופקעות באדמה"],[inFridge,"בצלים מחכים במקרר"],["26/45","תורמוסים נבטו"],[PLANTS.filter(isNow).length,`פורחים ב${MONTHS_FULL[NOW-1]}`]]}
+let STATS_OVER=null;
+function renderStats(over){if(over!==undefined)STATS_OVER=over;over=STATS_OVER;const a=computeStats().map((d,k)=>{const o=(over||[])[k]||{};return[(o.n!==undefined&&String(o.n).trim()!=="")?o.n:d[0],(o.t&&String(o.t).trim())?o.t:d[1]]});
   document.getElementById("stats").innerHTML=a.map(([n,t])=>`<div class="stat"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("")}
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 renderStats();
@@ -783,11 +896,11 @@ document.getElementById("q").addEventListener("input",e=>{fQ=e.target.value.trim
 
 function bloomRange(p){return p.bloom.length?`פריחה: ${MONTHS[p.bloom[0]-1]}–${MONTHS[p.bloom[p.bloom.length-1]-1]}`:"צמח עלווה"}
 function renderGrid(){
-  const list=PLANTS.filter(p=>(fCat==="all"||p.cat===fCat)&&(fStatus==="all"||(fStatus==="now"?p.bloom.includes(NOW):p.status===fStatus))&&(!fColor||p.colors.includes(fColor))&&(!fQ||(p.he+p.lat).toLowerCase().includes(fQ))&&(!fMonth||p.bloom.includes(fMonth)));
+  const list=PLANTS.filter(p=>(fCat==="all"||p.cat===fCat)&&(fStatus==="all"||(fStatus==="now"?isNow(p):p.status===fStatus))&&(!fColor||p.colors.includes(fColor))&&(!fQ||(p.he+p.lat).toLowerCase().includes(fQ))&&(!fMonth||p.bloom.includes(fMonth)));
   document.getElementById("count").textContent=`${list.length} מתוך ${PLANTS.length} צמחים`;
   document.getElementById("grid").innerHTML=list.length?list.map(p=>{
-    const now=p.bloom.includes(NOW);
-    return `<button class="card" data-id="${p.id}"><div class="art">${now?`<span class="badge now">פורח עכשיו</span>`:`<span class="badge">${CATS[p.cat]}</span>`}<span class="sbadge st-${p.status}">${STATUS[p.status]}</span>${art(p)}<span class="plate">No. ${String(PLANTS.indexOf(p)+1).padStart(2,"0")}</span></div>
+    const now=isNow(p);
+    return `<button class="card" data-id="${p.id}"><div class="art">${now?`<span class="badge now">פורח עכשיו</span>`:p.sprouted?`<span class="badge sprout">${p.cat==="bulb"?"יצאו עלים 🌱":p.sprouted==="maybe"?"נבט? 🌱":"נבט 🌱"}</span>`:`<span class="badge">${CATS[p.cat]}</span>`}<span class="sbadge st-${p.status}">${STATUS[p.status]}</span>${(()=>{const n=plantPhotos(p.id).length;return n?`<span class="camb" title="${n} תמונות מהגינה">📷 ${n}</span>`:""})()}${art(p)}<span class="plate">No. ${String(PLANTS.indexOf(p)+1).padStart(2,"0")}</span></div>
     <div class="body"><h3>${p.he}</h3><span class="latin">${p.lat}</span><div class="tags">${p.count?`<span class="tag">× ${p.count}</span>`:""}<span class="tag">${bloomRange(p)}</span></div>${p.note?`<p class="cnote">${p.note}</p>`:""}</div></button>`}).join("")
     :`<div class="empty">לא נמצאו צמחים שמתאימים לסינון.</div>`;
 }
@@ -795,16 +908,41 @@ document.getElementById("grid").addEventListener("click",e=>{const c=e.target.cl
 
 /* ======== חלון צמח ======== */
 const pDlg=document.getElementById("plantDlg");
+const SPROUT={
+  "lupine":"עלי פסיגים עבים, גדולים ועגלגלים. אחריהם יוצאים עלים כפופיים: 5–9 עלעלים צרים שיוצאים מנקודה אחת כמו כף יד, מכוסים בשערות רכות.",
+  "sweet-pea":"אין עלי פסיגים מעל האדמה. יוצא גבעול זקוף כמו של אפונה, עם זוג עלעלים אליפטיים ובהמשך קנוקנות דקות שמחפשות במה להיתפס.",
+  "artichoke":"עלי פסיגים גדולים, אליפטיים וחלקים. העלים הבאים ארוכים, אפורים-כסופים ומעט צמריריים, ועם הזמן נהיים משוננים ומפורצים.",
+  "statice":"עלי פסיגים קטנים ועגולים. אחריהם רוזטה שטוחה על הקרקע של עלים ארוכים עם שוליים גליים ומפורצים, מעט שעירים.",
+  "nigella":"עלי פסיגים צרים ומאורכים. העלים הבאים חוטיים ונוצתיים מאוד, דקים כמו שמיר. קל לזהות לפי המרקם האוורירי.",
+  "larkspur":"עלי פסיגים אליפטיים שמחוברים בבסיס. העלים האמיתיים מפורצים לאצבעות צרות, כמו כף יד קטנה עם אצבעות דקות.",
+  "stock":"עלי פסיגים אליפטיים. העלים הבאים מוארכים, אפורים-ירוקים ומעט לבידים, כמו קטיפה. לרוב אין להם שוליים משוננים.",
+  "chamomile":"נבטים זעירים. העלים חוטיים ונוצתיים, דומים לקצח אבל קטנים יותר. כשמועכים אותם מריחים ריח של תפוח.",
+  "iceland-poppy":"עלי פסיגים זעירים וצרים. אחריהם רוזטה קטנה של עלים כחלחלים-ירוקים, מפורצים ושעירים, צמודה לקרקע.",
+  "poppy":"עלי פסיגים זעירים וצרים. העלים הבאים מפורצים לאונות ושעירים קלות, ברוזטה נמוכה. נראה כמו פרג רגיל, רק עדין יותר."
+};
+const SPROUT_IMG=GI.seedling||{};
+function renderSprouts(){const ids=Object.keys(SPROUT).filter(id=>PLANTS.find(p=>p.id===id));
+  document.getElementById("sgGrid").innerHTML=ids.map(id=>{const p=PLANTS.find(x=>x.id===id);const im=SPROUT_IMG[id];
+    return `<button type="button" class="sg-card" data-id="${id}"><span class="sg-img">${im?`<img src="${im}" alt="">`:"🌱"}</span><span><b>${p.he}</b><p>${SPROUT[id]}</p></span></button>`}).join("")}
+function plantPhotos(id){return GALLERY_PHOTOS.filter(p=>p.plant===id&&p.src)}
+let PLB=null;
 function openPlant(id){
   const p=PLANTS.find(x=>x.id===id);
-  document.getElementById("pArt").innerHTML=art(p);
+  const sImg=SPROUT_IMG[p.id];
+  document.getElementById("pArt").innerHTML=(sImg?`<div class="art-tog"><button type="button" class="on" data-v="flower">הפרח</button><button type="button" data-v="sprout">הנבט</button></div>`:"")+`<div class="art-view">${art(p)}</div>`;
+  if(sImg)document.querySelectorAll("#pArt .art-tog button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#pArt .art-tog button").forEach(x=>x.classList.toggle("on",x===b));
+    document.querySelector("#pArt .art-view").innerHTML=b.dataset.v==="sprout"?`<img class="sprout-img" src="${sImg}" alt="הנבט של ${p.he}">`:art(p)});
   const bl=p.bloom.length?p.bloom.map(m=>MONTHS_FULL[m-1]).join(", "):"לא פורח, מגדלים בשביל העלים";
   const F=[["מצב",STATUS[p.status]],["כמות",p.count],["מתי נשתל",p.planted],["מאיפה",p.source],["איפה בגינה",p.where],["סוג",CATS[p.cat]]].filter(([,v])=>v);
   document.getElementById("pBody").innerHTML=`<h3 id="pTitle">${p.he}</h3><div class="latin">${p.lat}</div>
    <div class="facts">${F.map(([k,v])=>`<div class="fact"><small>${k}</small><b>${v}</b></div>`).join("")}</div>
    <div><b>חודשי פריחה:</b> ${bl}</div>
    ${p.note?`<div class="journal"><small>מהיומן</small>${p.note}</div>`:""}
+   ${(()=>{const ph=plantPhotos(p.id);return ph.length?`<div class="pphotos"><small>מהגינה שלנו · ${ph.length} ${ph.length===1?"תמונה":"תמונות"}</small><div class="pp-strip">${ph.map((x,k)=>`<button type="button" class="pp" data-k="${k}"><img src="${x.src}" alt="${x.c}" loading="lazy"></button>`).join("")}</div></div>`:""})()}
+   ${SPROUT[p.id]?`<div class="sprout"><small>איך מזהים את הנבט</small>${SPROUT[p.id]}</div>`:""}
    ${p.fun?`<div class="fun"><b>הידעת?</b> ${p.fun}</div>`:""}`;
+  PLB=plantPhotos(p.id);
+  PLB.he=p.he;document.querySelectorAll("#pBody .pp").forEach(b=>b.onclick=()=>{showPlb(+b.dataset.k);lb.showModal()});
   pDlg.showModal();
 }
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
@@ -822,7 +960,7 @@ function renderCal(){
       h+=`<div class="${cls}" style="--c:${calColor(p)}" title="${p.he} · ${MONTHS_FULL[m-1]}"></div>`}
   });
   document.getElementById("cal").innerHTML=h;
-  const m=fMonth||NOW,list=PLANTS.filter(p=>p.bloom.includes(m));
+  const m=fMonth||NOW,list=PLANTS.filter(p=>m===NOW?isNow(p):p.bloom.includes(m));
   document.getElementById("nowbox").innerHTML=`<strong>${fMonth?"פורחים ב":"פורחים עכשיו, ב"}${MONTHS_FULL[m-1]}:</strong> ${list.length?list.map(p=>`<span class="tag" style="background:var(--card)">${p.he}</span>`).join(" "):"אף אחד. זמן לזרוע ולתכנן."}${fMonth?` <button class="chip" id="clearM">חזרה לחודש הנוכחי</button>`:""}`;
   const cm=document.getElementById("clearM");if(cm)cm.onclick=()=>{fMonth=null;renderCal();renderGrid()};
 }
@@ -832,14 +970,19 @@ document.getElementById("cal").addEventListener("click",e=>{
 });
 
 /* ======== ציר זמן ======== */
-document.getElementById("tl").innerHTML=TIMELINE.map(g=>`<h3 class="tl-m${g.soon?" soon":""}">${g.m}</h3><ol class="tl2">${g.items.map(t=>`<li class="${g.soon?"soon":""}"><span class="d">${t.date}</span><span class="t">${t.text}</span></li>`).join("")}</ol>`).join("");
+function renderTimeline(){document.getElementById("tl").innerHTML=TIMELINE.map(g=>`<h3 class="tl-m${g.soon?" soon":""}">${g.m}</h3><ol class="tl2">${g.items.map(t=>`<li class="${g.soon?"soon":""}"><span class="d">${t.date}</span><span class="t">${t.text}</span></li>`).join("")}</ol>`).join("")}
+renderTimeline();
+const HE_MONTHS=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+function addTimeline(list){list.filter(e=>e&&e.date&&e.text).slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{const d=new Date(e.date+"T12:00:00");if(isNaN(d))return;const m=HE_MONTHS[d.getMonth()];
+  let g=TIMELINE.find(x=>!x.soon&&x.m===m);if(!g){g={m,soon:false,items:[]};const si=TIMELINE.findIndex(x=>x.soon);TIMELINE.splice(si<0?TIMELINE.length:si,0,g)}
+  g.items.push({date:`${d.getDate()} ב${m}`,text:esc(e.text)})});renderTimeline()}
 
 /* ======== גלריה ======== */
 const H=[220,300,180,260,340,200,280,240,190];
-const GALLERY_PHOTOS=[{"c": "פינת העציצים ליד העמוד הכחול", "src": "img/a19ccdfefc.webp", "cat": "garden"}, {"c": "גדר הקנים בחורף, והלופיות מתחתיה", "src": "img/b7524cbf1b.webp", "cat": "garden"}, {"c": "פטריות שצצו אחרי הגשם", "src": "img/06aaf3f902.webp", "cat": "garden"}, {"c": "יום עבודה באביב, והחמנייה הראשונה", "src": "img/0dd168fda9.webp", "cat": "garden"}, {"c": "לוף מנומר בין החמציצים", "src": "img/ecb6b27be2.webp", "cat": "garden"}, {"c": "ערוגת אביב: פעמוניות, נוריות, כובע הנזיר ופרג", "src": "img/23be72dbcb.webp", "cat": "garden"}, {"c": "נוריות צהובות כפולות", "src": "img/c02157a798.webp", "cat": "garden"}, {"c": "פרזיה מנומרת", "src": "img/d105465a91.webp", "cat": "garden"}, {"c": "פרגים וחמציצים בפינת הגינה", "src": "img/b9c5029764.webp", "cat": "garden"}, {"c": "ויסטריה אמריקאית פורחת בכד", "src": "img/9bc65d7d1a.webp", "cat": "garden"}, {"c": "שתילה בצל המונסטרה", "src": "img/6d6d221d99.webp", "cat": "garden"}, {"c": "אשכול של ויסטריה אמריקאית", "src": "img/b8f5c4c9cb.webp", "cat": "garden"}, {"c": "גדר הקנים בקיץ, מכוסה מטפסים", "src": "img/3b6f7b3ef9.webp", "cat": "garden"}, {"c": "ציניות ליד הגדר", "src": "img/e16edbfd12.webp", "cat": "garden"}, {"c": "עגבניות שרי מבשילות", "src": "img/0fea3ea125.webp", "cat": "garden"}, {"c": "שולחן השתילה: יסמין ואצבעונית", "src": "img/cca8f04924.webp", "cat": "garden"}, {"c": "נביטת התורמוס", "src": "img/8b36ad1ba2.webp", "cat": "growth"}, {"c": "אמריליס שגדל", "src": "img/902d3ed0d8.webp", "cat": "growth"}, {"c": "עמוד פריחה ראשון של נרקיס מתחיל להיווצר", "src": "img/db6cc3fd04.webp", "cat": "growth"}, {"c": "נרקיסים סיניים גדלים ליד גדר הקנים", "src": "img/3198d0713d.webp", "cat": "growth"}, {"c": "בן-חצב שמתחיל לגדול", "src": "img/a4bcba5d03.webp", "cat": "growth"}, {"c": "כלנית שמתחילה לגדול", "src": "img/5d9aa64e33.webp", "cat": "growth"}];
+const GALLERY_PHOTOS=[{"c": "פינת העציצים ליד העמוד הכחול", "src": "img/a19ccdfefc.webp", "cat": "garden"}, {"c": "גדר הקנים בחורף, והלופיות מתחתיה", "src": "img/b7524cbf1b.webp", "cat": "garden", "plant": "arisarum"}, {"c": "פטריות שצצו אחרי הגשם", "src": "img/06aaf3f902.webp", "cat": "garden"}, {"c": "יום עבודה באביב, והחמנייה הראשונה", "src": "img/0dd168fda9.webp", "cat": "garden"}, {"c": "לוף מנומר בין החמציצים", "src": "img/ecb6b27be2.webp", "cat": "garden"}, {"c": "ערוגת אביב: פעמוניות, נוריות, כובע הנזיר ופרג", "src": "img/23be72dbcb.webp", "cat": "garden"}, {"c": "נוריות צהובות כפולות", "src": "img/c02157a798.webp", "cat": "garden", "plant": "ranunculus"}, {"c": "פרזיה מנומרת", "src": "img/d105465a91.webp", "cat": "garden", "plant": "freesia"}, {"c": "פרגים וחמציצים בפינת הגינה", "src": "img/b9c5029764.webp", "cat": "garden"}, {"c": "ויסטריה אמריקאית פורחת בכד", "src": "img/9bc65d7d1a.webp", "cat": "garden", "plant": "wisteria"}, {"c": "שתילה בצל המונסטרה", "src": "img/6d6d221d99.webp", "cat": "garden"}, {"c": "אשכול של ויסטריה אמריקאית", "src": "img/b8f5c4c9cb.webp", "cat": "garden", "plant": "wisteria"}, {"c": "גדר הקנים בקיץ, מכוסה מטפסים", "src": "img/3b6f7b3ef9.webp", "cat": "garden"}, {"c": "ציניות ליד הגדר", "src": "img/e16edbfd12.webp", "cat": "garden", "plant": "zinnia"}, {"c": "עגבניות שרי מבשילות", "src": "img/0fea3ea125.webp", "cat": "garden", "plant": "tomato"}, {"c": "שולחן השתילה: יסמין ואצבעונית", "src": "img/cca8f04924.webp", "cat": "garden"}, {"c": "נביטת התורמוס", "src": "img/8b36ad1ba2.webp", "cat": "growth", "plant": "lupine"}, {"c": "אמריליס שגדל", "src": "img/902d3ed0d8.webp", "cat": "growth", "plant": "amaryllis"}, {"c": "עמוד פריחה ראשון של נרקיס מתחיל להיווצר", "src": "img/db6cc3fd04.webp", "cat": "growth", "plant": "chinese-narcissus"}, {"c": "נרקיסי גליל גדלים ליד גדר הקנים", "src": "img/3198d0713d.webp", "cat": "growth", "plant": "chinese-narcissus"}, {"c": "בן-חצב שמתחיל לגדול", "src": "img/a4bcba5d03.webp", "cat": "growth", "plant": "scilla"}, {"c": "כלנית שמתחילה לגדול", "src": "img/5d9aa64e33.webp", "cat": "growth", "plant": "anemone"}];
 const GAL_CATS=[["growth","דיווחי גדילה ופריחה"],["garden","רגעים מהגינה"]];
 let GALLERY=[];
-function renderGallery(){GALLERY=[...GALLERY_PHOTOS.filter(p=>p.cat==="growth"),...GALLERY_PHOTOS.filter(p=>p.cat!=="growth"),...GALLERY_PLACEHOLDERS.map(c=>({c,cat:"garden"}))];
+function renderGallery(){GALLERY=[...GALLERY_PHOTOS.filter(p=>p.cat==="growth"),...GALLERY_PHOTOS.filter(p=>p.cat!=="growth"&&p.cat!=="catalog"),...GALLERY_PLACEHOLDERS.map(c=>({c,cat:"garden"}))];
 const gview=(g,h)=>g.src?`<img class="g-photo" loading="lazy" src="${g.src}" alt="${g.c}">`:`<div style="height:${h}px">${ph(g.c)}</div>`;
 document.getElementById("gal").innerHTML=GAL_CATS.map(([k,t])=>{const items=GALLERY.map((g,i)=>[g,i]).filter(([g])=>(g.cat||"garden")===k);if(!items.length)return"";
   if(k==="growth"){const one=items.map(([g,i])=>`<button class="t-item" data-i="${i}"><img loading="lazy" src="${g.src}" alt="${g.c}"><span>${g.c}</span></button>`).join("");
@@ -847,23 +990,66 @@ document.getElementById("gal").innerHTML=GAL_CATS.map(([k,t])=>{const items=GALL
   return `<h3 class="gal-cat">${t}</h3><div class="gallery">${items.map(([g,i])=>`<button class="g-item" data-i="${i}">${gview(g,H[i%H.length])}<figcaption>${g.c}</figcaption></button>`).join("")}</div>`}).join("");}
 renderGallery();
 const lb=document.getElementById("lbDlg");let li=0;
-function showLb(i){li=(i+GALLERY.length)%GALLERY.length;const g=GALLERY[li];document.getElementById("lbImg").innerHTML=g.src?`<img class="lb-photo" src="${g.src}" alt="${g.c}">`:ph(g.c);document.getElementById("lbCap").textContent=`${g.c} · ${li+1}/${GALLERY.length}`}
+let lbSingle=false,plbI=0;
+function showPlb(k){lbSingle=true;plbI=(k+PLB.length)%PLB.length;const x=PLB[plbI];document.getElementById("lbImg").innerHTML=`<img class="lb-photo" src="${x.src}" alt="${x.c}">`;document.getElementById("lbCap").textContent=`${PLB.he} · ${x.c}${PLB.length>1?` · ${plbI+1}/${PLB.length}`:""}`}
+function showLb(i){lbSingle=false;li=(i+GALLERY.length)%GALLERY.length;const g=GALLERY[li];document.getElementById("lbImg").innerHTML=g.src?`<img class="lb-photo" src="${g.src}" alt="${g.c}">`:ph(g.c);document.getElementById("lbCap").textContent=`${g.c} · ${li+1}/${GALLERY.length}`}
 document.getElementById("gal").addEventListener("click",e=>{const b=e.target.closest(".g-item,.t-item");if(b){showLb(+b.dataset.i);lb.showModal()}});
-document.getElementById("lbPrev").onclick=()=>showLb(li-1);document.getElementById("lbNext").onclick=()=>showLb(li+1);
+document.getElementById("lbPrev").onclick=()=>lbSingle?showPlb(plbI-1):showLb(li-1);document.getElementById("lbNext").onclick=()=>lbSingle?showPlb(plbI+1):showLb(li+1);
 lb.addEventListener("keydown",e=>{if(e.key==="ArrowRight")showLb(li-1);if(e.key==="ArrowLeft")showLb(li+1)});
 
 /* ======== רשימת חלומות ======== */
 if(document.getElementById("wish"))document.getElementById("wish").innerHTML=WISHLIST.map((w,i)=>`<div class="packet" style="--pk:${["#7a9ec6","#8657a3","#56296a","#5a7fa8"][i%4]}"><div class="kind">זרעים · חלום</div><h3>${w.he}</h3><div class="latin">${w.lat}</div><p>${w.text}</p></div>`).join("");
 
-renderGrid();renderCal();
+/* ======== עונות בתמונת הגינה ======== */
+const SEASONS=[
+  {k:"winter",n:"חורף",ic:"❄",src:"",c:""},
+  {k:"spring",n:"אביב 2025",ic:"✿",src:"img/1f4cb7bca4.webp",c:"אביב 2025, הערוגה הקדמית בפריחה"},
+  {k:"summer",n:"קיץ 2026",ic:"☀",src:document.getElementById("seasonImg").getAttribute("src"),c:"מיד אחרי הקיץ, לפני שמשהו התחיל לצמוח"},
+  {k:"autumn",n:"סתיו 2026",ic:"❦",src:"img/5b135da5a5.webp",c:"הסתיו הנוכחי, עם הנרקיסים הראשונים והרקפות החדשות"}
+];
+function renderSeasons(){const have=SEASONS.filter(x=>x.src),bar=document.getElementById("seasons");
+  bar.style.display=have.length>1?"":"none";
+  bar.innerHTML=have.map(x=>`<button type="button" role="tab" data-k="${x.k}">${x.n}<i>${x.ic}</i></button>`).join("");
+  showSeason(have[have.length-1].k,true)}
+function showSeason(k,now){const x=SEASONS.find(y=>y.k===k),img=document.getElementById("seasonImg");if(!x||!x.src)return;
+  document.querySelectorAll("#seasons button").forEach(b=>{b.classList.toggle("on",b.dataset.k===k);b.setAttribute("aria-selected",b.dataset.k===k)});
+  document.getElementById("seasonCap").textContent=x.c||x.n;
+  if(now||img.getAttribute("src")===x.src){img.src=x.src;return}
+  img.classList.add("fade");setTimeout(()=>{img.onload=()=>img.classList.remove("fade");img.src=x.src;if(img.complete)img.classList.remove("fade")},250)}
+document.getElementById("seasons").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showSeason(b.dataset.k)});
+renderSeasons();
+
+renderGrid();renderCal();renderSprouts();
+document.getElementById("sgGrid").addEventListener("click",e=>{const b=e.target.closest(".sg-card");if(b)openPlant(b.dataset.id)});
 
 /* ======== עדכונים מממשק הניהול (updates.json) ======== */
 fetch("updates.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(u=>{if(!u)return;
+  let pch=false;
+  if(Array.isArray(u.newPlants))u.newPlants.forEach(n=>{if(!n||!n.id||!n.he||PLANTS.find(p=>p.id===n.id))return;
+    PLANTS.push({id:n.id,he:esc(n.he),lat:esc(n.lat||""),cat:n.cat||"flower",status:n.status||"ground",count:n.count||"",colors:Array.isArray(n.colors)&&n.colors.length?n.colors:["green"],art:"anemone",c:COLORS[(n.colors||[])[0]]||"#86a37c",
+      bloom:Array.isArray(n.bloom)?n.bloom.map(Number):[],planted:esc(n.planted||""),source:esc(n.source||""),where:esc(n.where||""),note:esc(n.note||""),fun:esc(n.fun||"")});if(n.img)PLANT_IMG[n.id]=n.img;pch=true});
+  if(u.plants&&typeof u.plants==="object")Object.entries(u.plants).forEach(([id,o])=>{const p=PLANTS.find(x=>x.id===id);if(!p||!o)return;
+    ["note","planted","where","source"].forEach(k=>{if(typeof o[k]==="string")p[k]=esc(o[k])});
+    if(o.count!==undefined&&o.count!=="")p.count=o.count;if(o.status&&STATUS[o.status])p.status=o.status;
+    if(o.bloomState==="now"){p.bloomNow=true;p.resting=false}else if(o.bloomState==="off"){p.resting=true;p.bloomNow=false}else if(o.bloomState==="season"){p.resting=false;p.bloomNow=false}
+    if(o.sprouted!==undefined)p.sprouted=o.sprouted===false||o.sprouted===""?undefined:o.sprouted;pch=true});
+  if(pch){renderGrid();renderCal();renderStats();if(typeof renderSprouts==="function")renderSprouts()}
+  if(Array.isArray(u.timeline)&&u.timeline.length)addTimeline(u.timeline);
+  if(u.forecast&&typeof u.forecast==="object"){window.FC_OVR=u.forecast;if(window.renderForecast)window.renderForecast()}
   if(Array.isArray(u.stats))renderStats(u.stats);
+  if(u.seasons&&typeof u.seasons==="object"){let ch=false;SEASONS.forEach(x=>{const v=u.seasons[x.k];if(v&&v.src){x.src=v.src;x.c=v.c||x.c;ch=true}else if(v&&v.c&&x.src){x.c=v.c;ch=true}});if(ch)renderSeasons()}
   if(Array.isArray(u.photos)&&u.photos.length){
-    const add=u.photos.filter(p=>p&&p.src).slice().sort((x,y)=>String(y.date||"").localeCompare(String(x.date||""))).map(p=>({c:esc(p.c||""),src:p.src,cat:p.cat==="garden"?"garden":"growth"}));
-    GALLERY_PHOTOS.unshift(...add);renderGallery()}
+    const add=u.photos.filter(p=>p&&p.src).slice().sort((x,y)=>String(y.date||"").localeCompare(String(x.date||""))).map(p=>({c:esc(p.c||""),src:p.src,cat:p.cat==="garden"?"garden":p.cat==="catalog"?"catalog":"growth",plant:p.plant||undefined,date:p.date}));
+    GALLERY_PHOTOS.unshift(...add);renderGallery();renderGrid()}
 }).catch(()=>{});
+
+/* ======== מעבר יום/לילה ======== */
+(function(){const b=document.getElementById("themeTog"),root=document.documentElement;
+  function paint(){const n=root.classList.contains("night");const nb=document.getElementById("navNight");if(nb)nb.textContent=n?"☀ מצב יום":"☾ מצב לילה";b.textContent=n?"☀":"☾";b.setAttribute("aria-label",n?"מעבר למצב יום":"מעבר למצב לילה");b.title=n?"מצב יום":"מצב לילה"}
+  const nb=document.getElementById("navNight");
+  function flip(){const dk=document.getElementById("heroDusk");if(dk){dk.classList.remove("go");dk.classList.toggle("dawn",root.classList.contains("night"));void dk.offsetWidth;dk.classList.add("go")}root.classList.toggle("night");const n=root.classList.contains("night");try{localStorage.setItem("gardenTheme",n?"night":"day")}catch(e){}paint();dispatchEvent(new Event("themechange"))}
+  b.addEventListener("click",flip);if(nb)nb.addEventListener("click",flip);
+  paint()})();
 
 /* ======== הגינה צומחת + דבורים ======== */
 (function(){
@@ -1108,7 +1294,7 @@ function buildSky(){const d=Math.min(devicePixelRatio||1,2);const o=off(W,H,d),g
   sky=o.c;
 }
 function drawSun(el){
-  const R=Math.max(30,Math.min(54,W*.042)),sx=sunX(),ry=ridgeY(sx),k=ease((el-.1)/7),sy=ry+R*1.3-k*R*1.9;
+  const R=Math.max(30,Math.min(54,W*.042)),sx=sunX(),ry=ridgeY(sx),k=ease((el-.1)/7)*(1-TR),sy=ry+R*1.3-k*R*1.9;
   let gl=ctx.createRadialGradient(sx,sy,10,sx,sy,Math.max(W,H)*(.35+.25*k));gl.addColorStop(0,`rgba(255,226,160,${.35+.4*k})`);gl.addColorStop(.3,`rgba(255,190,150,${.12+.25*k})`);gl.addColorStop(1,"rgba(255,170,160,0)");
   ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);
   const sd=ctx.createRadialGradient(sx-R*.15,sy-R*.2,2,sx,sy,R);sd.addColorStop(0,"#fffdf0");sd.addColorStop(.55,"#ffe9b0");sd.addColorStop(.85,"#ffd48e");sd.addColorStop(1,"rgba(255,206,140,0)");
@@ -1135,6 +1321,7 @@ function build(keepGrown){
   if(!bees.length){bees=makeBees(Math.max(4,Math.round(W/240)),W,H*.8,22,28);
     bees.forEach(b=>{b.target=()=>{const p=pick(plants.filter(p=>p.layer===2&&p.type!=="tulip"));return p?p.x:rnd(0,W)};b.targetY=()=>rnd(H*.5,H*.85)})}
   if(!flies.length)flies=makeBees(Math.max(2,Math.round(W/450))+2,W,H*.7,29,37);
+  if(typeof buildNight==="function"&&(NIGHT||stars.length))buildNight();
 }
 function stemPt(p,f,g,sw){return{x:p.x+(sw+p.lean)*p.h*f*f,y:p.base-p.h*g*f}}
 function hill(g,y,c1,c2,amp,seed){g.beginPath();g.moveTo(0,H);g.lineTo(0,y);for(let x=0;x<=W+40;x+=30)g.lineTo(x,y+Math.sin(x*.006+seed)*amp+Math.sin(x*.017+seed*2)*amp*.4);g.lineTo(W,H);g.closePath();
@@ -1223,7 +1410,9 @@ function drawHerons(el){
   }
 }
 function drawGarden(el){
-  ctx.clearRect(0,0,W,H);drawSun(el);drawHerons(el);drawTree(el);
+  const now=performance.now()/1000,dt=Math.min(.1,lastT?now-lastT:0);lastT=now;const tgt=NIGHT?1:0;if(TR!==tgt){TR=tgt>TR?Math.min(1,TR+dt/3.2):Math.max(0,TR-dt/3.2)}
+  ctx.clearRect(0,0,W,H);if(TR>0)drawNightSky(el);else if(nx)nx.clearRect(0,0,W,H);
+  if(TR<1){drawSun(el);if(TR<.4){ctx.globalAlpha=1-TR/.4;drawHerons(el);ctx.globalAlpha=1}}drawTree(el);
   for(let li=0;li<3;li++){
     const L=layers[li],g=L?L.g:ctx;
     if(L)g.clearRect(0,0,W,H);
@@ -1236,9 +1425,66 @@ function drawGarden(el){
   for(const g of grass){const sw=Math.sin(el*1.2+g.ph+g.x*.01)*.12+g.lean,tx=g.x+sw*g.h,ty=H-g.h;
     ctx.globalAlpha=.85;ctx.fillStyle=g.c;ctx.beginPath();ctx.moveTo(g.x-g.w,H+1);ctx.quadraticCurveTo(g.x+sw*g.h*.3,H-g.h*.5,tx,ty);ctx.quadraticCurveTo(g.x+sw*g.h*.3+g.w*.4,H-g.h*.5,g.x+g.w,H+1);ctx.fill()}ctx.globalAlpha=1;
   }
+  if(TR>0){nightTint();ctx.globalAlpha=ease(TR);drawFireflies(el);ctx.globalAlpha=1}
+  if(TR<1){ctx.globalAlpha=1-ease(TR);
   for(const b of bees){if(!reduce)stepBee(b,W,H,mouse);drawBee(ctx,b,el,b.len)}
-  for(const f of flies){if(!reduce)stepButterfly(f,W,H);drawButterfly(ctx,f,el)}
+  for(const f of flies){if(!reduce)stepButterfly(f,W,H);drawButterfly(ctx,f,el)}ctx.globalAlpha=1}
 }
+/* ---------- מצב לילה: ירח, כוכבים, גחליליות ---------- */
+const ns=document.getElementById("nightsky"),nx=ns?ns.getContext("2d"):null;
+let NIGHT=document.documentElement.classList.contains("night"),TR=NIGHT?1:0,lastT=0,stars=[],ffs=[],shoot=null,nextShoot=0;
+function moonPhase(d=new Date()){const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14);let p=((d-ref)/864e5/syn)%1;return p<0?p+1:p}
+const MOON_P=.5; // ירח מלא ובוהק
+const MOONIMG=(()=>{const G=window.GARDEN_IMAGES||{};if(!G.moon)return null;const i=new Image();i.src=G.moon;return i})();
+function glowSprite(r,c){const cv=document.createElement("canvas");cv.width=cv.height=r*2;const g=cv.getContext("2d");const gr=g.createRadialGradient(r,r,0,r,r,r);
+  gr.addColorStop(0,c[0]);gr.addColorStop(.25,c[1]);gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,r*2,r*2);return cv}
+const FF=glowSprite(24,["rgba(255,255,210,1)","rgba(214,255,120,.55)"]);
+function makeFF(n,w,h,y0){return Array.from({length:n},()=>({x:rnd(0,w),y:rnd(y0,h),vx:rnd(-.3,.3),vy:rnd(-.2,.2),ph:rnd(0,6.28),sp:rnd(.6,1.4),s:rnd(.5,1)}))}
+function stepFF(f,w,h,y0){f.vx+=rnd(-.04,.04);f.vy+=rnd(-.03,.03);f.vx*=.98;f.vy*=.98;f.x+=f.vx;f.y+=f.vy;
+  if(f.x<0)f.vx+=.05;if(f.x>w)f.vx-=.05;if(f.y<y0)f.vy+=.04;if(f.y>h)f.vy-=.04}
+const FFI=(()=>{const G=window.GARDEN_IMAGES||{};if(!G.firefly)return null;const i=new Image();i.src=G.firefly.src;i.meta=G.firefly;return i})();
+function drawFF(g,f,t,size){const base=g.globalAlpha,a=Math.max(0,Math.sin(t*f.sp+f.ph))**2,w=(size||24)*(.75+.35*f.s);
+  const ang=Math.atan2(f.vy,f.vx)+Math.PI/2;f.ang=f.ang==null?ang:f.ang+Math.atan2(Math.sin(ang-f.ang),Math.cos(ang-f.ang))*.08;
+  if(FFI&&FFI.complete&&FFI.naturalWidth){const m=FFI.meta,h=w*m.ar,flap=.82+.18*Math.abs(Math.sin(t*28+f.ph));
+    g.save();g.translate(f.x,f.y);g.rotate(f.ang);g.globalAlpha=base*.8;g.scale(flap,1);g.drawImage(FFI,-w/2,-h/2,w,h);g.restore();
+    const gx=f.x+Math.cos(f.ang+Math.PI/2)*(m.gy-.5)*h*-1*-1,gy=f.y+Math.sin(f.ang+Math.PI/2)*(m.gy-.5)*h;
+    if(a>.02){const r=w*1.25;g.globalAlpha=base*a;g.globalCompositeOperation="lighter";g.drawImage(FF,gx-r,gy-r,r*2,r*2);g.globalCompositeOperation="source-over"}
+    g.globalAlpha=base;return}
+  if(a<.02)return;const r=10+14*f.s;g.globalAlpha=base*a;g.drawImage(FF,f.x-r,f.y-r,r*2,r*2);g.globalAlpha=base}
+let TB=0;function titleBottom(){const t=document.querySelector(".title-img"),c=cv.getBoundingClientRect();if(!t)return 0;const r=t.getBoundingClientRect();return r.bottom-c.top}
+function moonPos(){const m=bgMap();let R=Math.max(72,Math.min(165,W*.12));const x=Math.max(W*.6,Math.min(W-R*1.05,m.x0+m.dw*.83)),ry=ridgeY(x),top=TB+10;
+  R=Math.min(R,Math.max(50,(ry-top)/1.5));return{x,y:ry-R*.66,R}}
+function buildNight(){if(!ns)return;TB=titleBottom();const r=ns.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);ns.width=Math.round(W*d);ns.height=Math.round(H*d);nx.setTransform(d,0,0,d,0,0);
+  stars=[];const n=Math.round(W*H/5200);for(let i=0;i<n;i++){const x=rnd(0,W),y=rnd(0,ridgeY(x)-8);if(y<0)continue;stars.push({x,y,r:Math.random()<.08?rnd(1.2,1.8):rnd(.4,1),ph:rnd(0,6.28),sp:rnd(.5,2)})}
+  ffs=makeFF(Math.max(8,Math.round(W/80)),W,H,H*.42)}
+function drawMoon(g,x,y,R,p){
+  const halo=g.createRadialGradient(x,y,R*.9,x,y,R*7);halo.addColorStop(0,"rgba(235,242,255,.5)");halo.addColorStop(.12,"rgba(205,222,255,.26)");halo.addColorStop(.4,"rgba(165,192,255,.12)");halo.addColorStop(1,"rgba(150,180,255,0)");
+  g.fillStyle=halo;g.fillRect(x-R*7,y-R*7,R*14,R*14);
+  g.save();g.translate(x,y);
+  g.fillStyle="rgba(60,75,120,.55)";g.beginPath();g.arc(0,0,R,0,6.283);g.fill();
+  const waning=p>.5,q=waning?1-p:p,k=Math.cos(2*Math.PI*q),rx=R*Math.abs(k);
+  g.save();if(waning)g.scale(-1,1);g.beginPath();g.arc(0,0,R,-Math.PI/2,Math.PI/2,false);g.ellipse(0,0,Math.max(.01,rx),R,0,Math.PI/2,-Math.PI/2,q<.25);g.closePath();g.clip();
+  if(MOONIMG&&MOONIMG.complete&&MOONIMG.naturalWidth){g.drawImage(MOONIMG,-R,-R,R*2,R*2);g.globalCompositeOperation="lighter";const sh=g.createRadialGradient(-R*.2,-R*.25,0,0,0,R);sh.addColorStop(0,"rgba(255,255,245,.1)");sh.addColorStop(1,"rgba(200,215,255,0)");g.fillStyle=sh;g.fillRect(-R,-R,R*2,R*2);g.globalCompositeOperation="source-over";g.restore();g.restore();return}
+  const md=g.createRadialGradient(-R*.25,-R*.3,R*.1,0,0,R);md.addColorStop(0,"#fffef6");md.addColorStop(.7,"#eef0ff");md.addColorStop(1,"#c9d3f2");g.fillStyle=md;g.fillRect(-R,-R,R*2,R*2);
+  g.filter="blur(1.5px)";g.fillStyle="rgba(150,160,205,.16)";[[-.3,-.2,.28],[.25,.1,.2],[-.05,.38,.16],[.3,-.35,.12],[-.45,.2,.1]].forEach(([a,b,c])=>{g.beginPath();g.ellipse(a*R,b*R,c*R,c*R*.8,.4,0,6.283);g.fill()});g.filter="none";
+  g.restore();g.restore()}
+function drawNightSky(el){if(!nx)return;nx.clearRect(0,0,W,H);const t=el;
+  const E=ease(TR),EM=clamp((TR-.3)/.7),EM2=EM*EM*(3-2*EM);for(const s of stars){const a=(.45+.55*Math.sin(t*s.sp+s.ph)**2)*clamp((TR-.45)/.55);nx.globalAlpha=a;nx.fillStyle="#f2f5ff";nx.beginPath();nx.arc(s.x,s.y,s.r,0,6.283);nx.fill()}nx.globalAlpha=1;
+  const M=moonPos(),my=M.y+(1-EM2)*(ridgeY(M.x)-M.y+M.R*1.2);
+  nx.save();nx.globalAlpha=Math.min(1,EM*2);nx.beginPath();nx.moveTo(0,0);for(let x=0;x<=W;x+=4)nx.lineTo(x,ridgeY(x));nx.lineTo(W,0);nx.closePath();nx.clip();drawMoon(nx,M.x,my,M.R,MOON_P);nx.restore();
+  // שביל אור ירח על הים
+  const m=bgMap(),sy=m.y0+m.dh*.605,ey=m.y0+m.dh*.77,seaL=m.x0+m.dw*.42;
+  if(M.x>seaL&&EM2>.3){nx.save();nx.globalAlpha=(EM2-.3)/.7;nx.globalCompositeOperation="lighter";for(let y=sy+2;y<ey;y+=3.2){const f=(y-sy)/(ey-sy),w=M.R*(.5+f*2.2)*(.6+.4*Math.sin(y*.7+t*2.1)),a=(1-f*.85)*.42*(.55+.45*Math.sin(y*1.3-t*3));
+    if(a<=0)continue;nx.fillStyle=`rgba(225,235,255,${a})`;nx.fillRect(M.x-w/2+Math.sin(y*.4+t)*4,y,w,1.4)}nx.restore()}
+  // כוכב נופל
+  if(!reduce&&E>.95){if(!shoot&&t>nextShoot){shoot={x:rnd(W*.15,W*.85),y:rnd(H*.05,H*.25),vx:rnd(-9,-6)*(Math.random()<.5?1:-1),vy:rnd(3,4.5),life:1};nextShoot=t+rnd(7,15)}
+    if(shoot){const s=shoot;nx.save();const g2=nx.createLinearGradient(s.x,s.y,s.x-s.vx*9,s.y-s.vy*9);g2.addColorStop(0,`rgba(255,255,255,${s.life})`);g2.addColorStop(1,"rgba(255,255,255,0)");
+      nx.strokeStyle=g2;nx.lineWidth=1.6;nx.beginPath();nx.moveTo(s.x,s.y);nx.lineTo(s.x-s.vx*9,s.y-s.vy*9);nx.stroke();nx.restore();s.x+=s.vx;s.y+=s.vy;s.life-=.025;if(s.life<=0)shoot=null}}
+}
+function nightTint(){ctx.save();ctx.globalCompositeOperation="source-atop";ctx.fillStyle=`rgba(16,26,72,${.58*ease(TR)})`;ctx.fillRect(0,0,W,H);ctx.restore()}
+function drawFireflies(el){ctx.save();for(const f of ffs){if(!reduce)stepFF(f,W,H,H*.42);drawFF(ctx,f,el,15);}ctx.restore()}
+addEventListener("themechange",()=>{NIGHT=document.documentElement.classList.contains("night");if(!stars.length)buildNight();if(reduce){TR=NIGHT?1:0;drawGarden(99)}});
+
 build(false);
 let resizeT;addEventListener("resize",()=>{clearTimeout(resizeT);resizeT=setTimeout(()=>{build((performance.now()-start)/1000>5);if(reduce)drawGarden(99)},150)});
 cv.parentElement.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top}});
@@ -1250,7 +1496,7 @@ if(rg)rg.addEventListener("click",()=>{start=performance.now();plants.forEach(p=
 const bc=document.getElementById("bees"),bx=bc.getContext("2d");let BW,BH,pageBees=[];
 function bsize(){const d=Math.min(devicePixelRatio||1,1.25);BW=innerWidth;BH=innerHeight;bc.width=BW*d;bc.height=BH*d;bx.setTransform(d,0,0,d,0,0);if(!pageBees.length)pageBees=makeBees(Math.max(3,Math.round(BW/320)),BW,BH,18,22)}
 bsize();addEventListener("resize",bsize);
-let pageFlies=[];function drawPageBees(time){bx.clearRect(0,0,BW,BH);if(!pageFlies.length)pageFlies=makeBees(Math.max(2,Math.round(BW/600)),BW,BH,24,31);for(const b of pageBees){if(!reduce)stepBee(b,BW,BH,null);drawBee(bx,b,time,b.len)}for(const f of pageFlies){if(!reduce)stepButterfly(f,BW,BH);drawButterfly(bx,f,time)}}
+let pageFlies=[],pageFF=[];function drawPageBees(time){bx.clearRect(0,0,BW,BH);if(TR>.5){if(!pageFF.length)pageFF=makeFF(Math.max(6,Math.round(BW/160)),BW,BH,0);for(const f of pageFF){if(!reduce)stepFF(f,BW,BH,0);drawFF(bx,f,time,13)}return}if(!pageFlies.length)pageFlies=makeBees(Math.max(2,Math.round(BW/600)),BW,BH,24,31);for(const b of pageBees){if(!reduce)stepBee(b,BW,BH,null);drawBee(bx,b,time,b.len)}for(const f of pageFlies){if(!reduce)stepButterfly(f,BW,BH);drawButterfly(bx,f,time)}}
 
 if(reduce){drawGarden(99);drawPageBees(0);return}
 let heroVisible=true;new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting}).observe(cv);
@@ -1262,13 +1508,14 @@ requestAnimationFrame(loop);
 
 
 /* ======== צפי פריחה ======== */
-(function(){
-  const B=[["נרקיס סיני",25,21],["איקסיה",25,20],["צבעוני",12,10],["אירוס הולנדי",10,8],["כדן",10,8],["כלנית",10,6],["נרקיס לבן-כתום",6,5],["נרקיס כפול צהוב",5,3],["יקינתון",3,2],["אמריליס",2,1],["בן-חצב יקינתוני",1,1]];
-  const S=[["אפון ריחני",17],["קצח",15],["קמומיל",15],["פשתה",15],["תורמוס",12,"מתוך 16 שנבטו עד עכשיו"],["דורבן הפרש",12],["עדעד",10],["מנתור",8],["פרג איסלנדי",8],["פעמונית",3,"רק בשנה הבאה"]];
-  const mx=25;
-  document.getElementById("fcBulbs").innerHTML=B.map(([n,p,e])=>`<div class="fc-row"><span class="fc-n">${n}</span><span class="fc-bar"><i class="pl" style="width:${p/mx*100}%"></i><i class="ex" style="width:${e/mx*100}%"></i></span><span class="fc-v">כ־${e} <small>מתוך ${p}</small></span></div>`).join("");
-  document.getElementById("fcSeeds").innerHTML=S.map(([n,e,note])=>`<div class="fc-row"><span class="fc-n">${n}</span><span class="fc-bar"><i class="ex" style="width:${e/mx*100}%"></i></span><span class="fc-v">כ־${e}${note?` <small>${note}</small>`:""}</span></div>`).join("");
-})();
+const FC_B=[["נרקיס גליל",25,21],["איקסיה",25,20],["צבעוני",12,10],["אירוס הולנדי",10,8],["כדן",10,8],["כלנית",10,6],["נרקיס לבן-כתום",6,5],["נרקיס כפול צהוב",5,3],["יקינתון",6,5],["אמריליס",2,1],["בן-חצב יקינתוני",1,1],["נורית",10,7],["פרזיה",10,8],["קאלה לבנה",2,2]];
+const FC_S=[["אפון ריחני",8,"רק 2 נבטו עד עכשיו"],["קצח",15],["קמומיל",15],["פשתה",15],["תורמוס",20,"מתוך 26 שנבטו עד עכשיו"],["דורבן הפרש",12],["עדעד",10],["מנתור",8],["פרג איסלנדי",8]];
+window.renderForecast=function(){const o=window.FC_OVR||{};const B=(Array.isArray(o.bulbs)&&o.bulbs.length?o.bulbs:FC_B).slice().sort((a,b)=>b[1]-a[1]),S=Array.isArray(o.seeds)&&o.seeds.length?o.seeds:FC_S;
+  const mx=Math.max(25,...B.map(x=>+x[1]||0),...S.map(x=>+x[1]||0));
+  document.getElementById("fcBulbs").innerHTML=B.map(([n,p,e])=>`<div class="fc-row"><span class="fc-n">${esc(n)}</span><span class="fc-bar"><i class="pl" style="width:${p/mx*100}%"></i><i class="ex" style="width:${e/mx*100}%"></i></span><span class="fc-v">כ־${e} <small>מתוך ${p}</small></span></div>`).join("");
+  document.getElementById("fcSeeds").innerHTML=S.map(([n,e,note])=>`<div class="fc-row"><span class="fc-n">${esc(n)}</span><span class="fc-bar"><i class="ex" style="width:${e/mx*100}%"></i></span><span class="fc-v">כ־${e}${note?` <small>${esc(note)}</small>`:""}</span></div>`).join("");
+  const tot=B.reduce((a,x)=>a+(+x[2]||0),0)+S.reduce((a,x)=>a+(+x[1]||0),0);const tb=document.querySelector(".fc-total b");if(tb)tb.textContent="~"+Math.round(tot/10)*10};
+window.renderForecast();
 </script>
 </body>
 </html>

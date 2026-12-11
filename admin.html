@@ -27,7 +27,7 @@ h2{margin:0 0 12px;font-size:19px;color:var(--plum);font-weight:400}
 label{display:block;font-size:14px;color:var(--plum2);margin:12px 0 6px}
 input[type=text],input[type=password],input[type=date],textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
 textarea{min-height:70px;resize:vertical}
-.seg{display:flex;gap:8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{min-width:30%}
 .seg label{flex:1;margin:0;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 6px;background:#fff;cursor:pointer;color:var(--ink)}
 .seg input{display:none}
 .seg input:checked+span{color:var(--plum);font-weight:700}
@@ -52,6 +52,14 @@ button{font:inherit;border:none;border-radius:999px;padding:12px 20px;cursor:poi
 .item .del{color:#a33;border-color:#e8c7c7}
 .stats-grid{display:grid;grid-template-columns:90px 1fr;gap:8px 10px;align-items:center}
 .stats-grid input{padding:9px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{margin:0;display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff;font-size:14px;color:var(--ink);cursor:pointer}
+.chips input{margin:0}
+.chips label:has(input:checked){border-color:var(--plum);background:#f4e9f0}
+.fcr{display:grid;grid-template-columns:1fr 64px 64px 28px;gap:6px;margin-bottom:6px}
+.fcr input{padding:7px 8px;font-size:14px}
+.fcr.s{grid-template-columns:1fr 64px 1fr 28px}
+.fcr button{background:none;color:#a33;padding:0;font-size:18px}
 .hide{display:none}
 a{color:var(--sky)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -99,11 +107,87 @@ code{background:#f1e9dc;padding:1px 5px;border-radius:5px;direction:ltr;unicode-
   <div class="seg">
     <label><input type="radio" name="cat" value="growth" checked><span>דיווחי גדילה ופריחה</span></label>
     <label><input type="radio" name="cat" value="garden"><span>רגעים מהגינה</span></label>
+    <label><input type="radio" name="cat" value="catalog"><span>רק בכרטיס הצמח</span></label>
   </div>
+  <label for="plant">של איזה צמח? <span class="small">(לא חובה. התמונה תופיע גם בכרטיס שלו בקטלוג)</span></label>
+  <select id="plant"><option value="">— בלי צמח מסוים —</option></select>
   <label for="date">תאריך</label>
   <input type="date" id="date">
   <button class="primary" id="publish" disabled>פרסם</button>
   <div class="status" id="pubStatus"></div>
+</section>
+
+<!-- עדכון צמח -->
+<section class="card">
+  <h2>עדכון מצב של צמח</h2>
+  <p class="small">פורח או לא, נבט, הערה מהיומן, כמות ומצב. מופיע בכרטיס הצמח ובקטלוג.</p>
+  <label for="upPlant">צמח</label>
+  <select id="upPlant"><option value="">— בחר צמח —</option></select>
+  <div id="upForm" class="hide">
+    <label>פריחה</label>
+    <div class="seg"><label><input type="radio" name="bst" value="season"><span>לפי העונה</span></label><label><input type="radio" name="bst" value="now"><span>פורח עכשיו</span></label><label><input type="radio" name="bst" value="off"><span>לא פורח עכשיו</span></label></div>
+    <label for="upSprout">נביטה / עלים</label>
+    <select id="upSprout"><option value="">בלי תווית</option><option value="true">נבט / יצאו עלים 🌱</option><option value="maybe">אולי נבט? 🌱</option></select>
+    <label for="upNote">הערה מהיומן</label>
+    <textarea id="upNote" placeholder="למשל: התחילו לצאת עלים"></textarea>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div><label for="upCount">כמות</label><input type="text" id="upCount"></div>
+      <div><label for="upStatus">מצב</label><select id="upStatus"></select></div>
+    </div>
+    <label for="upPlanted">מתי נשתל</label>
+    <input type="text" id="upPlanted" placeholder="למשל: 28 בנובמבר 2026">
+    <button class="primary" id="upSave">שמור את הצמח</button>
+  </div>
+  <div class="status" id="upStatusMsg"></div>
+</section>
+
+<!-- ציר זמן -->
+<section class="card">
+  <h2>אירוע חדש בציר הזמן</h2>
+  <p class="small">יופיע בפרק "איך הגינה גדלה", תחת החודש הנכון.</p>
+  <label for="tlDate">תאריך</label>
+  <input type="date" id="tlDate">
+  <label for="tlText">מה קרה?</label>
+  <textarea id="tlText" placeholder="למשל: הכלנית הראשונה פרחה"></textarea>
+  <button class="primary" id="tlAdd">הוסף לציר הזמן</button>
+  <div class="status" id="tlStatus"></div>
+  <div class="list" id="tlList" style="margin-top:12px"></div>
+</section>
+
+<!-- צמח חדש -->
+<section class="card">
+  <h2>צמח חדש לקטלוג</h2>
+  <p class="small">ההדגמה צריכה להיות עם רקע שקוף (PNG), כמו שאר הקטלוג.</p>
+  <input type="file" id="npFile" accept="image/png,image/webp,image/*" class="hide">
+  <div class="pick" id="npPick" style="min-height:120px"><div class="big">🌸</div><div>בחר הדגמה</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div><label for="npHe">שם</label><input type="text" id="npHe"></div>
+    <div><label for="npLat">שם לטיני</label><input type="text" id="npLat" dir="ltr"></div>
+    <div><label for="npCat">סוג</label><select id="npCat"></select></div>
+    <div><label for="npStatus">מצב</label><select id="npStatus"></select></div>
+    <div><label for="npCount">כמות</label><input type="text" id="npCount"></div>
+    <div><label for="npPlanted">מתי נשתל</label><input type="text" id="npPlanted"></div>
+  </div>
+  <label>צבעים</label><div class="chips" id="npColors"></div>
+  <label>חודשי פריחה</label><div class="chips" id="npBloom"></div>
+  <label for="npSource">מאיפה</label><input type="text" id="npSource">
+  <label for="npFun">הידעת? (לא חובה)</label><textarea id="npFun"></textarea>
+  <button class="primary" id="npAdd">הוסף לקטלוג</button>
+  <div class="status" id="npStatusMsg"></div>
+  <div class="list" id="npList" style="margin-top:12px"></div>
+</section>
+
+<!-- צפי -->
+<section class="card">
+  <h2>צפי לאביב</h2>
+  <p class="small">"רענון לפי הקטלוג" מחשב מחדש את הבצלים לפי הכמויות העדכניות, ושומר על אחוז ההצלחה של כל צמח. אפשר גם לתקן מספרים ידנית.</p>
+  <button class="ghost" id="fcRefresh">🔄 רענון לפי הקטלוג</button>
+  <h3 style="font-weight:400;color:var(--plum2);margin:14px 0 6px">בצלים ופקעות <span class="small">(שם · נשתלו · צפויים לפרוח)</span></h3>
+  <div id="fcBulbs"></div><button class="ghost" id="fcAddB" style="margin-top:6px">+ שורה</button>
+  <h3 style="font-weight:400;color:var(--plum2);margin:14px 0 6px">מזרעים <span class="small">(שם · צפויים לפרוח · הערה)</span></h3>
+  <div id="fcSeeds"></div><button class="ghost" id="fcAddS" style="margin-top:6px">+ שורה</button>
+  <button class="primary" id="fcSave">שמור צפי</button>
+  <div class="status" id="fcStatus"></div>
 </section>
 
 <!-- מספרים -->
@@ -113,6 +197,15 @@ code{background:#f1e9dc;padding:1px 5px;border-radius:5px;direction:ltr;unicode-
   <div class="stats-grid" id="statsGrid"></div>
   <button class="primary" id="saveStats">שמור מספרים</button>
   <div class="status" id="statsStatus"></div>
+</section>
+
+<!-- עונות -->
+<section class="card">
+  <h2>תמונת הגינה לפי עונות</h2>
+  <p class="small">התמונה בפרק "על הגינה". עונה בלי תמונה לא תופיע באתר. אפשר להחליף תמונה או רק לשנות כיתוב.</p>
+  <div class="list" id="seasonList"></div>
+  <input type="file" id="seasonFile" accept="image/*" class="hide">
+  <div class="status" id="seasonStatus"></div>
 </section>
 
 <!-- מה כבר עלה -->
@@ -148,7 +241,7 @@ async function load(){
   const f=await gh(FILE);
   if(f){sha=f.sha;try{data=JSON.parse(utf8b64(f.content))}catch(e){data={}}}else{sha=null;data={}}
   data.photos=Array.isArray(data.photos)?data.photos:[];data.stats=Array.isArray(data.stats)?data.stats:[];
-  renderStats();renderList();
+  renderStats();renderList();renderSeasonList();FC=null;if(BASE_PLANTS.length)refreshPlantLists();renderFc();
 }
 async function saveData(msg){
   const body={message:msg,content:b64utf8(JSON.stringify(data,null,2)+"\n"),branch:BRANCH};if(sha)body.sha=sha;
@@ -201,14 +294,15 @@ function blobB64(b){return new Promise(res=>{const fr=new FileReader();fr.onload
 /* ---- פרסום ---- */
 $("publish").onclick=async()=>{
   if(!blob||busy)return;busy=true;$("publish").disabled=true;
-  const cap=$("cap").value.trim(),cat=document.querySelector("input[name=cat]:checked").value,date=$("date").value;
+  const cap=$("cap").value.trim(),cat=document.querySelector("input[name=cat]:checked").value,date=$("date").value,plant=$("plant").value;
+  if(cat==="catalog"&&!plant){setStatus($("pubStatus"),"בחרת 'רק בכרטיס הצמח', אז צריך לבחור צמח","err");busy=false;$("publish").disabled=false;return}
   const ext=blob.type==="image/webp"?"webp":"jpg",name=`uploads/${date}-${Math.random().toString(36).slice(2,8)}.${ext}`;
   try{
     setStatus($("pubStatus"),"מעלה תמונה...");
     previews[name]=URL.createObjectURL(blob);
     await gh(name,{method:"PUT",body:JSON.stringify({message:"תמונה חדשה: "+(cap||name),content:await blobB64(blob),branch:BRANCH})});
     setStatus($("pubStatus"),"שומר דיווח...");
-    await withRetry(async()=>{data.photos.push({c:cap,src:name,cat,date})},"דיווח חדש: "+(cap||date));
+    await withRetry(async()=>{data.photos.push(plant?{c:cap,src:name,cat,date,plant}:{c:cap,src:name,cat,date})},"דיווח חדש: "+(cap||date));
     setStatus($("pubStatus"),"פורסם! יופיע באתר בעוד דקה-שתיים 🌱","ok");
     blob=null;$("cap").value="";$("file").value="";
     $("pick").innerHTML='<div class="big">📷</div><div>בחר תמונה</div><div class="small">מהגלריה או מהמצלמה</div>';
@@ -216,6 +310,94 @@ $("publish").onclick=async()=>{
   }catch(e){setStatus($("pubStatus"),"משהו נכשל: "+e.message,"err");$("publish").disabled=false}
   busy=false;
 };
+
+
+/* ---- מידע קבוע מהאתר ---- */
+const STATUS_N={ground:"באדמה",pot:"בעציץ",fridge:"במקרר",sown:"נזרע",est:"ותיק בגינה",planned:"מתוכנן"};
+const CATS_N={flower:"פרחים",bulb:"בצלים ופקעות",seed:"נזרעו מזרע",perennial:"רב-שנתיים",climber:"מטפסים",tree:"עצים",wild:"צמחי בר",foliage:"עלווה",herb:"תבלינים",veg:"ירקות"};
+const COLORS_N={purple:"סגול",pink:"ורוד",blue:"כחול",white:"לבן",yellow:"צהוב",orange:"כתום",red:"אדום",green:"ירוק"};
+const MONTHS_N=["ינו׳","פבר׳","מרץ","אפר׳","מאי","יוני","יולי","אוג׳","ספט׳","אוק׳","נוב׳","דצמ׳"];
+let BASE_PLANTS=[],BASE_FC={bulbs:[],seeds:[]};
+const opts=(o)=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("upStatus").innerHTML=opts(STATUS_N);$("npStatus").innerHTML=opts(STATUS_N);$("npCat").innerHTML=opts(CATS_N);
+$("npColors").innerHTML=Object.entries(COLORS_N).map(([k,v])=>`<label><input type="checkbox" value="${k}">${v}</label>`).join("");
+$("npBloom").innerHTML=MONTHS_N.map((m,i)=>`<label><input type="checkbox" value="${i+1}">${m}</label>`).join("");
+$("tlDate").value=$("date").value;
+Promise.all([fetch("plants.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch("forecast.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)])
+ .then(([pl,fc])=>{BASE_PLANTS=Array.isArray(pl)?pl.map(p=>Array.isArray(p)?{id:p[0],he:p[1]}:p):[];if(fc)BASE_FC=fc;refreshPlantLists();renderFc()});
+function allPlants(){return[...BASE_PLANTS,...(data.newPlants||[]).map(n=>({...n,isNew:true}))]}
+function refreshPlantLists(){const list=allPlants().slice().sort((x,y)=>x.he.localeCompare(y.he,"he"));
+  list.forEach(p=>PLANT_NAMES[p.id]=p.he);
+  const o=list.map(p=>`<option value="${p.id}">${esc(p.he)}</option>`).join("");
+  const keep1=$("plant").value,keep2=$("upPlant").value;
+  $("plant").innerHTML='<option value="">— בלי צמח מסוים —</option>'+o;$("upPlant").innerHTML='<option value="">— בחר צמח —</option>'+o;
+  $("plant").value=keep1;$("upPlant").value=keep2;renderList();renderTl();renderNp()}
+
+/* ---- עדכון צמח ---- */
+$("upPlant").onchange=()=>{const id=$("upPlant").value;$("upForm").classList.toggle("hide",!id);if(!id)return;
+  const b=allPlants().find(p=>p.id===id)||{},o=(data.plants||{})[id]||{};
+  const bst=o.bloomState||(b.resting?"off":"season");document.querySelectorAll("input[name=bst]").forEach(r=>r.checked=r.value===bst);
+  const sp=o.sprouted!==undefined?o.sprouted:b.sprouted;$("upSprout").value=sp===true||sp==="true"?"true":sp==="maybe"?"maybe":"";
+  $("upNote").value=o.note??b.note??"";$("upCount").value=o.count??b.count??"";$("upStatus").value=o.status||b.status||"ground";$("upPlanted").value=o.planted??b.planted??""};
+$("upSave").onclick=async()=>{const id=$("upPlant").value;if(!id||busy)return;busy=true;setStatus($("upStatusMsg"),"שומר...");
+  const v={bloomState:(document.querySelector("input[name=bst]:checked")||{}).value||"season",sprouted:$("upSprout").value==="true"?true:$("upSprout").value==="maybe"?"maybe":false,
+    note:$("upNote").value.trim(),count:$("upCount").value.trim(),status:$("upStatus").value,planted:$("upPlanted").value.trim()};
+  try{await withRetry(async()=>{data.plants=data.plants&&typeof data.plants==="object"?data.plants:{};data.plants[id]=v},"עדכון צמח: "+(PLANT_NAMES[id]||id));setStatus($("upStatusMsg"),"נשמר ✓ יופיע באתר בעוד דקה-שתיים","ok")}
+  catch(e){setStatus($("upStatusMsg"),"משהו נכשל: "+e.message,"err")}busy=false};
+
+/* ---- ציר זמן ---- */
+function renderTl(){const t=(data.timeline||[]).map((e,i)=>[e,i]).sort((x,y)=>y[0].date.localeCompare(x[0].date));
+  $("tlList").innerHTML=t.length?t.map(([e,i])=>`<div class="item" data-i="${i}" style="align-items:center"><div class="meta"><b class="small">${esc(e.date)}</b><div>${esc(e.text)}</div></div><button class="ghost del tlDel">מחק</button></div>`).join(""):""}
+$("tlAdd").onclick=async()=>{const date=$("tlDate").value,text=$("tlText").value.trim();if(!date||!text||busy){setStatus($("tlStatus"),"צריך תאריך וטקסט","err");return}busy=true;setStatus($("tlStatus"),"שומר...");
+  try{await withRetry(async()=>{data.timeline=Array.isArray(data.timeline)?data.timeline:[];data.timeline.push({date,text})},"ציר זמן: "+text.slice(0,40));$("tlText").value="";setStatus($("tlStatus"),"נוסף ✓","ok");renderTl()}
+  catch(e){setStatus($("tlStatus"),"משהו נכשל: "+e.message,"err")}busy=false};
+$("tlList").addEventListener("click",async e=>{if(!e.target.classList.contains("tlDel")||busy)return;const i=+e.target.closest(".item").dataset.i,item=data.timeline[i];if(!confirm("למחוק את האירוע מציר הזמן?"))return;busy=true;
+  try{await withRetry(async()=>{data.timeline=(data.timeline||[]).filter(x=>!(x.date===item.date&&x.text===item.text))},"מחיקת אירוע");renderTl();setStatus($("tlStatus"),"נמחק ✓","ok")}catch(err){setStatus($("tlStatus"),"משהו נכשל: "+err.message,"err")}busy=false});
+
+/* ---- צמח חדש ---- */
+let npBlob=null;
+$("npPick").onclick=()=>$("npFile").click();
+$("npFile").onchange=async()=>{const f=$("npFile").files[0];if(!f)return;try{npBlob=await compressKeepAlpha(f,700);$("npPick").innerHTML=`<img src="${URL.createObjectURL(npBlob)}" alt="" style="max-height:220px">`}catch(e){setStatus($("npStatusMsg"),"לא הצלחתי לקרוא את התמונה","err")}};
+async function compressKeepAlpha(file,maxH){const src=await createImageBitmap(file);const k=Math.min(1,maxH/src.height);const c=document.createElement("canvas");c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);
+  c.getContext("2d").drawImage(src,0,0,c.width,c.height);let b=await new Promise(r=>c.toBlob(r,"image/webp",.85));if(!b||b.type!=="image/webp")b=await new Promise(r=>c.toBlob(r,"image/png"));return b}
+function renderNp(){const n=data.newPlants||[];$("npList").innerHTML=n.length?'<p class="small" style="margin:0">צמחים שנוספו מכאן:</p>'+n.map((p,i)=>`<div class="item" data-i="${i}" style="align-items:center">${p.img?`<img src="${previews[p.img]||esc(p.img)}" alt="" style="object-fit:contain;background:#f4f0e4">`:""}<div class="meta"><b>${esc(p.he)}</b> <span class="small">${esc(p.lat||"")}</span></div><button class="ghost del npDel">מחק</button></div>`).join(""):""}
+$("npAdd").onclick=async()=>{const he=$("npHe").value.trim();if(!he){setStatus($("npStatusMsg"),"צריך לפחות שם","err");return}if(busy)return;busy=true;
+  const id="p"+Date.now().toString(36);let img="";
+  try{
+    if(npBlob){img=`uploads/plant-${id}.${npBlob.type==="image/webp"?"webp":"png"}`;previews[img]=URL.createObjectURL(npBlob);setStatus($("npStatusMsg"),"מעלה הדגמה...");
+      await gh(img,{method:"PUT",body:JSON.stringify({message:"הדגמה: "+he,content:await blobB64(npBlob),branch:BRANCH})})}
+    const p={id,he,lat:$("npLat").value.trim(),cat:$("npCat").value,status:$("npStatus").value,count:$("npCount").value.trim(),planted:$("npPlanted").value.trim(),source:$("npSource").value.trim(),fun:$("npFun").value.trim(),
+      colors:[...document.querySelectorAll("#npColors input:checked")].map(x=>x.value),bloom:[...document.querySelectorAll("#npBloom input:checked")].map(x=>+x.value),img};
+    setStatus($("npStatusMsg"),"שומר...");
+    await withRetry(async()=>{data.newPlants=Array.isArray(data.newPlants)?data.newPlants:[];data.newPlants.push(p)},"צמח חדש: "+he);
+    setStatus($("npStatusMsg"),"נוסף לקטלוג ✓","ok");["npHe","npLat","npCount","npPlanted","npSource","npFun"].forEach(k=>$(k).value="");document.querySelectorAll("#npColors input,#npBloom input").forEach(x=>x.checked=false);
+    npBlob=null;$("npPick").innerHTML='<div class="big">🌸</div><div>בחר הדגמה</div>';refreshPlantLists()
+  }catch(e){setStatus($("npStatusMsg"),"משהו נכשל: "+e.message,"err")}busy=false};
+$("npList").addEventListener("click",async e=>{if(!e.target.classList.contains("npDel")||busy)return;const p=data.newPlants[+e.target.closest(".item").dataset.i];if(!confirm("למחוק את "+p.he+" מהקטלוג?"))return;busy=true;
+  try{await withRetry(async()=>{data.newPlants=(data.newPlants||[]).filter(x=>x.id!==p.id);if(data.plants)delete data.plants[p.id]},"מחיקת צמח: "+p.he);refreshPlantLists();setStatus($("npStatusMsg"),"נמחק ✓","ok")}catch(err){setStatus($("npStatusMsg"),"משהו נכשל: "+err.message,"err")}busy=false});
+
+/* ---- צפי ---- */
+let FC=null;
+function curFc(){return FC||(data.forecast&&Array.isArray(data.forecast.bulbs)?JSON.parse(JSON.stringify(data.forecast)):JSON.parse(JSON.stringify(BASE_FC)))}
+function renderFc(){FC=curFc();drawFc()}
+function drawFc(){
+  $("fcBulbs").innerHTML=FC.bulbs.map((r,i)=>`<div class="fcr" data-i="${i}"><input value="${esc(r[0])}"><input value="${r[1]}" inputmode="numeric" dir="ltr"><input value="${r[2]}" inputmode="numeric" dir="ltr"><button data-del="b" title="מחק">×</button></div>`).join("");
+  $("fcSeeds").innerHTML=FC.seeds.map((r,i)=>`<div class="fcr s" data-i="${i}"><input value="${esc(r[0])}"><input value="${r[1]}" inputmode="numeric" dir="ltr"><input value="${esc(r[2]||"")}" placeholder="הערה"><button data-del="s" title="מחק">×</button></div>`).join("")}
+function readFc(){const rows=(id,seed)=>[...$(id).querySelectorAll(".fcr")].map(r=>{const v=[...r.querySelectorAll("input")].map(x=>x.value.trim());return seed?(v[2]?[v[0],+v[1]||0,v[2]]:[v[0],+v[1]||0]):[v[0],+v[1]||0,+v[2]||0]});
+  FC={bulbs:rows("fcBulbs"),seeds:rows("fcSeeds",true)}}
+document.addEventListener("click",e=>{const d=e.target.dataset&&e.target.dataset.del;if(!d)return;readFc();const i=+e.target.closest(".fcr").dataset.i;(d==="b"?FC.bulbs:FC.seeds).splice(i,1);drawFc()});
+$("fcAddB").onclick=()=>{readFc();FC.bulbs.push(["",0,0]);drawFc()};$("fcAddS").onclick=()=>{readFc();FC.seeds.push(["",0]);drawFc()};
+$("fcRefresh").onclick=()=>{readFc();const words=s=>s.replace(/[-/]/g," ").split(/\s+/).filter(w=>w.length>1);
+  const match=(row,p)=>{const a=words(row),b=words(p.he);return row===p.he||a.every(w=>b.includes(w))||b.every(w=>a.includes(w))};
+  const merged=allPlants().map(p=>({...p,...((data.plants||{})[p.id]||{})}));
+  const bulbs=merged.filter(p=>p.cat==="bulb"&&p.status!=="planned"&&parseInt(p.count)>0).map(p=>{const old=FC.bulbs.find(r=>match(r[0],p));const n=parseInt(p.count);const rate=old&&old[1]>0?old[2]/old[1]:.8;return[old?old[0]:p.he,n,Math.max(0,Math.min(n,Math.round(n*rate)))]});
+  FC.bulbs=bulbs.sort((x,y)=>y[1]-x[1]);drawFc();setStatus($("fcStatus"),"חושב מחדש לפי הקטלוג. בדוק ולחץ 'שמור צפי'.","ok")};
+$("fcSave").onclick=async()=>{if(busy)return;readFc();FC.bulbs=FC.bulbs.filter(r=>r[0]);FC.seeds=FC.seeds.filter(r=>r[0]);busy=true;setStatus($("fcStatus"),"שומר...");
+  try{await withRetry(async()=>{data.forecast={bulbs:FC.bulbs,seeds:FC.seeds}},"עדכון צפי לאביב");setStatus($("fcStatus"),"נשמר ✓","ok")}catch(e){setStatus($("fcStatus"),"משהו נכשל: "+e.message,"err")}busy=false};
+
+/* ---- רשימת צמחים ---- */
+const PLANT_NAMES={};
+
 
 /* ---- מספרים ---- */
 function renderStats(){
@@ -231,6 +413,39 @@ $("saveStats").onclick=async()=>{
   }catch(e){setStatus($("statsStatus"),"משהו נכשל: "+e.message,"err")}
 };
 
+
+/* ---- עונות ---- */
+const SEASON_DEF=[["winter","חורף"],["spring","אביב"],["summer","קיץ"],["autumn","סתיו"]];
+let seasonPick=null;
+function renderSeasonList(){
+  const S=data.seasons||{};
+  $("seasonList").innerHTML=SEASON_DEF.map(([k,n])=>{const v=S[k]||{};const src=v.src?(previews[v.src]||esc(v.src)):"";
+    return `<div class="item" data-k="${k}">${src?`<img src="${src}" alt="">`:`<div style="width:84px;height:84px;border-radius:10px;background:#f1e9dc;display:flex;align-items:center;justify-content:center;flex:none" class="small">${k==="summer"?"התמונה<br>הקיימת":"אין"}</div>`}
+    <div class="meta"><b style="color:var(--plum)">${n}</b><textarea data-f="c" placeholder="כיתוב לתמונה">${esc(v.c||"")}</textarea>
+    <div class="row"><button class="ghost pickS">${src?"החלף תמונה":"בחר תמונה"}</button><button class="ghost saveS">שמור</button></div></div></div>`}).join("");
+}
+$("seasonList").addEventListener("click",e=>{const it=e.target.closest(".item");if(!it)return;
+  if(e.target.classList.contains("pickS")){seasonPick=it.dataset.k;$("seasonFile").value="";$("seasonFile").click()}
+  if(e.target.classList.contains("saveS"))saveSeason(it.dataset.k,null,it.querySelector("textarea").value.trim());
+});
+$("seasonFile").onchange=async()=>{const f=$("seasonFile").files[0];if(!f||!seasonPick)return;
+  const it=document.querySelector(`#seasonList .item[data-k="${seasonPick}"]`);
+  try{setStatus($("seasonStatus"),"מכין את התמונה...");const b=await compress(f,1800);await saveSeason(seasonPick,b,it.querySelector("textarea").value.trim())}
+  catch(e){setStatus($("seasonStatus"),"לא הצלחתי לקרוא את התמונה","err")}};
+async function saveSeason(k,b,c){
+  if(busy)return;busy=true;
+  try{
+    let src=null;
+    if(b){const ext=b.type==="image/webp"?"webp":"jpg";src=`uploads/season-${k}-${Math.random().toString(36).slice(2,8)}.${ext}`;previews[src]=URL.createObjectURL(b);
+      setStatus($("seasonStatus"),"מעלה תמונה...");
+      await gh(src,{method:"PUT",body:JSON.stringify({message:"תמונת עונה: "+k,content:await blobB64(b),branch:BRANCH})})}
+    setStatus($("seasonStatus"),"שומר...");
+    await withRetry(async()=>{data.seasons=data.seasons&&typeof data.seasons==="object"?data.seasons:{};const v=data.seasons[k]||{};if(src)v.src=src;v.c=c;data.seasons[k]=v},"עדכון תמונת עונה");
+    setStatus($("seasonStatus"),"נשמר ✓ יופיע באתר בעוד דקה-שתיים","ok");renderSeasonList();
+  }catch(e){setStatus($("seasonStatus"),"משהו נכשל: "+e.message,"err")}
+  busy=false;
+}
+
 /* ---- רשימה ---- */
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function renderList(){
@@ -238,7 +453,8 @@ function renderList(){
   $("list").innerHTML=items.length?items.map(([p,i])=>`<div class="item" data-i="${i}">
     <img src="${previews[p.src]||esc(p.src)}" alt="" onerror="this.style.visibility='hidden'">
     <div class="meta"><textarea data-f="c">${esc(p.c||"")}</textarea>
-      <div class="row"><select data-f="cat"><option value="growth"${p.cat!=="garden"?" selected":""}>דיווחי גדילה</option><option value="garden"${p.cat==="garden"?" selected":""}>רגעים מהגינה</option></select>
+      <div class="row"><select data-f="cat"><option value="growth"${p.cat!=="garden"&&p.cat!=="catalog"?" selected":""}>דיווחי גדילה</option><option value="garden"${p.cat==="garden"?" selected":""}>רגעים מהגינה</option><option value="catalog"${p.cat==="catalog"?" selected":""}>רק בכרטיס</option></select>
+      ${p.plant?`<span class="small">🌿 ${esc(PLANT_NAMES[p.plant]||p.plant)}</span>`:""}
       <span class="small">${esc(p.date||"")}</span>
       <button class="ghost save">שמור</button><button class="ghost del">מחק</button></div></div></div>`).join(""):'<p class="small">עוד לא עלו דיווחים מכאן.</p>';
 }
