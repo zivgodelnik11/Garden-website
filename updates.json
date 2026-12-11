@@ -23,6 +23,13 @@
       "src": "uploads/2026-12-11-5yr6pn.jpg",
       "cat": "growth",
       "date": "2026-12-11"
+    },
+    {
+      "c": "",
+      "src": "uploads/2026-12-11-n5llot.jpg",
+      "cat": "catalog",
+      "date": "2026-12-11",
+      "plant": "lupine"
     }
   ],
   "stats": [
